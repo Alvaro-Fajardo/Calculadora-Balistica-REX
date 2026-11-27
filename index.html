@@ -48,11 +48,13 @@ label:has(:disabled)::after{content:"🔒";position:absolute;right:8px;bottom:0;
 label:has(select:disabled)::after{right:24px}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--bk);outline-offset:1px}
 .pf-card{margin:10px 12px;border-radius:10px;overflow:hidden;background:var(--bk);box-shadow:0 2px 6px rgba(16,16,16,.2)}
-.pf{display:flex;gap:10px;width:100%;height:66px;margin:0;align-items:center;justify-content:space-between;text-align:left;font:inherit;background:var(--bk);color:var(--or);border:0;border-radius:0;padding:4px 14px;cursor:pointer}
+.pf{display:flex;flex-direction:column;gap:8px;width:100%;min-height:66px;margin:0;align-items:stretch;text-align:left;font:inherit;background:var(--bk);color:var(--or);border:0;border-radius:0;padding:10px 12px;cursor:pointer}
+.pf-top{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
 .pf-info{flex:1;min-width:0;overflow:hidden}
 .pf-info b,.pf-info small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pf-r{display:flex;align-items:center;gap:8px;flex:0 0 auto;margin-left:auto;height:100%}
-.pf-img{height:calc(100% - 2mm);width:auto;max-width:clamp(110px,34vw,176px);border-radius:6px;background:#fff;border:1px solid rgba(255,140,26,.45);object-fit:contain;padding:2px 4px;display:block;flex:0 0 auto}
+.pf-r{display:flex;align-items:center;flex:0 0 auto;font-size:20px;line-height:1}
+.pf-media{width:100%;height:118px;border-radius:7px;background:#fff;border:1px solid rgba(255,140,26,.5);padding:3px 6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pf-img{width:100%;height:100%;object-fit:contain;display:block}
 .pf-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 12px;background:#1a140d;border-top:1px solid rgba(255,140,26,.25);color:var(--or2);font-size:12px}
 .pf-sel{height:28px;width:auto;min-width:112px;max-width:160px;padding:2px 6px;font-size:12px;font-weight:600;background:#fff9f2;color:var(--tx);border:1px solid var(--or);border-radius:6px}
 .pf-btn{height:28px;padding:0 10px;border-radius:6px;background:var(--or);color:var(--bk);font:700 12px/1 system-ui,sans-serif;border:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;white-space:nowrap}
@@ -62,7 +64,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .pn-top{display:flex;flex-wrap:wrap;gap:8px;align-items:end;width:100%;min-width:0}
 .pn-top>label{flex:1 1 160px;min-width:0}
 .pn-sel{width:auto;min-width:110px;max-width:145px;height:38px;padding:4px 8px;font-size:13px;font-weight:600}
-.pn-th{position:relative;width:100%;max-width:100%;box-sizing:border-box;height:108px;border-radius:8px;background:#fff;border:1px solid #c9966a;padding:4px 6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pn-th{position:relative;width:100%;max-width:100%;box-sizing:border-box;height:146px;border-radius:8px;background:#fff;border:1px solid #c9966a;padding:4px 6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .pn-th img{width:100%;height:100%;object-fit:contain;display:block}
 .pn-rm{position:absolute;top:6px;right:6px;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:rgba(16,16,16,.85);color:var(--or);font:700 12px/1 system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .pn-up{padding:8px 12px;font-size:12px;cursor:pointer;line-height:1;height:38px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
@@ -113,44 +115,44 @@ td:first-child{font-weight:700;position:sticky;left:0;z-index:1;border-right:2px
 .sc-svg{width:min(100%,420px);max-width:420px;aspect-ratio:1/1;margin:0 auto 1cm;display:block;border-radius:50%;border:4px solid var(--bk);background:var(--bk);box-shadow:0 6px 20px rgba(16,16,16,.35);touch-action:none;user-select:none;cursor:grab}
 .sc-svg:active{cursor:grabbing}
 .sc-svg.locked,.sc-svg.locked:active{cursor:default}
-.sc-dbox{margin:0 auto 4mm;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bk);color:var(--or3);border-radius:10px;padding:7px 12px 8px;box-shadow:0 4px 12px rgba(16,16,16,.28);width:min(220px,100%)}
-.sc-dbox span{font-size:11px;font-weight:700;color:var(--or2);text-transform:uppercase;letter-spacing:.04em;text-align:center}
-.sc-dbox select{height:34px;min-width:130px;padding:4px 8px;font-size:15px;font-weight:700;text-align:center;background:#fff9f2;color:var(--tx);border:1.5px solid var(--or);border-radius:6px;cursor:pointer}
-.sc-ctrls{display:flex;align-items:center;justify-content:center;gap:clamp(6px,2vw,16px);width:100%;flex-wrap:nowrap}
+.sc-drow{margin:0 auto 4mm;display:flex;align-items:stretch;justify-content:center;gap:clamp(10px,3vw,18px);width:100%;max-width:420px;flex-wrap:nowrap}
+.sc-dbox{margin:0;flex:1 1 0;min-width:0;max-width:195px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:5px;background:var(--bk);color:var(--or3);border-radius:10px;padding:7px 9px 8px;box-shadow:0 4px 12px rgba(16,16,16,.28)}
+.sc-dbox span{font-size:10px;font-weight:700;color:var(--or2);text-transform:uppercase;letter-spacing:.03em;text-align:center;line-height:1.15}
+.sc-dbox select{height:32px;width:100%;min-width:0;padding:3px 6px;font-size:14px;font-weight:700;text-align:center;background:#fff9f2;color:var(--tx);border:1.5px solid var(--or);border-radius:6px;cursor:pointer}
+.sc-ctrls{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2.5vw,16px);width:100%;max-width:420px;margin:0 auto;flex-wrap:nowrap}
 .sc-left{display:contents}
-.sc-el{flex:0 0 auto;width:clamp(48px,14vw,60px);height:152px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px;background:var(--bk);color:var(--or3);border-radius:8px;padding:6px 4px;box-shadow:0 3px 10px rgba(16,16,16,.24)}
+.sc-el{flex:0 0 auto;width:clamp(50px,14.5vw,64px);height:152px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px;background:var(--bk);color:var(--or3);border-radius:8px;padding:6px 4px;box-shadow:0 3px 10px rgba(16,16,16,.24)}
 .sc-el>small{font-size:9.5px;color:var(--or2);opacity:.85;text-transform:uppercase;letter-spacing:.03em}
 .sc-elm{display:flex;flex-direction:column;align-items:center;line-height:1.1;text-align:center;font-variant-numeric:tabular-nums}
 .sc-elm b{font-size:11px;color:var(--or);white-space:nowrap}
 .sc-elm .sc-elc{font-size:10px;color:var(--or2);margin-top:2px}
 .sc-elm small{font-size:8.5px;color:var(--or2);opacity:.75}
-.sc-hz{flex:0 1 auto;width:clamp(118px,34vw,178px);display:flex;align-items:center;justify-content:space-between;gap:4px;background:var(--bk);color:var(--or3);border-radius:8px;padding:6px 5px;box-shadow:0 3px 10px rgba(16,16,16,.24)}
-.sc-hzm{flex:1;min-width:0;text-align:center;line-height:1.15}
-.sc-hzm small{display:block;font-size:9.5px;color:var(--or2);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sc-hzv{display:flex;align-items:baseline;justify-content:center;gap:3px;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.sc-hzv b{font-size:11px;color:var(--or)}
-.sc-hzv b:last-child{font-size:10.5px;color:var(--or2)}
-.sc-hzv span{font-size:10px;color:var(--or2);opacity:.6}
-.sc-zpanel{flex:0 0 auto;width:clamp(48px,14vw,62px);display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bk);color:var(--or3);border-radius:10px;padding:7px 4px;box-shadow:0 4px 12px rgba(16,16,16,.25)}
+.sc-hz{flex:1 1 auto;min-width:144px;max-width:248px;display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--bk);color:var(--or3);border-radius:8px;padding:9px 8px;box-shadow:0 3px 10px rgba(16,16,16,.24)}
+.sc-hz .sc-arr{width:30px;height:30px;font-size:13px}
+.sc-hzm{flex:1;min-width:0;text-align:center;line-height:1.2}
+.sc-hzm small{display:block;font-size:10.5px;color:var(--or2);opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-hzv{display:flex;align-items:baseline;justify-content:center;gap:4px;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sc-hzv b{font-size:13px;color:var(--or)}
+.sc-hzv b:last-child{font-size:12px;color:var(--or2)}
+.sc-hzv span{font-size:10.5px;color:var(--or2);opacity:.65}
+.sc-zpanel{flex:0 0 auto;width:clamp(50px,14.5vw,64px);display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bk);color:var(--or3);border-radius:10px;padding:7px 4px;box-shadow:0 4px 12px rgba(16,16,16,.25)}
 .sc-zpanel small{font-size:9.5px;color:var(--or2);text-transform:uppercase;letter-spacing:.03em}
 .sc-zval{font-size:17px;line-height:1.1;color:var(--or);font-weight:800;font-variant-numeric:tabular-nums}
 .sc-zlim{font-size:9.5px;color:var(--or2);opacity:.85;text-align:center;line-height:1.2}
 .sc-zbtn{width:40px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:var(--or);color:var(--bk);border:0;border-radius:7px;font:800 18px/1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
 .sc-zbtn:disabled{opacity:.35;cursor:not-allowed}
-.sc-lockwrap{position:relative;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.sc-locklbl{position:absolute;bottom:calc(100% + 4px);right:0;width:104px;text-align:right;font-size:8.5px;line-height:1.12;color:#5a3e24;pointer-events:none;display:flex;flex-direction:column;gap:1px}
-.sc-locklbl span{display:block}
-.sc-locklbl .sc-lk-off{font-weight:800;color:var(--bk)}
-.sc-lockwrap.on .sc-locklbl .sc-lk-off{font-weight:500;color:#6b4f35}
-.sc-lockwrap.on .sc-locklbl .sc-lk-on{font-weight:800;color:#b91c1c}
-.sc-rocker{width:clamp(32px,9.5vw,38px);height:152px;padding:2px;border:1.5px solid #2b2118;border-radius:6px;background:#141414;box-shadow:inset 0 1px 2px rgba(0,0,0,.85),0 4px 10px rgba(16,16,16,.35);cursor:pointer;display:flex;align-items:stretch;justify-content:stretch;touch-action:manipulation}
-.sc-rocker-key{width:100%;height:100%;border-radius:4px;position:relative;display:block;background:linear-gradient(180deg,#9f9180 0%,#c8bba9 46%,#e8dfd2 53%,#fffaf2 100%);box-shadow:inset 0 6px 8px rgba(0,0,0,.38),inset 0 -2px 2px rgba(255,255,255,.95),0 1px 0 rgba(255,255,255,.15);transition:background .14s ease,box-shadow .14s ease}
-.sc-rocker.on .sc-rocker-key{background:linear-gradient(180deg,#fffaf2 0%,#ede2d4 47%,#cbbba7 54%,#9c8d7b 100%);box-shadow:inset 0 2px 2px rgba(255,255,255,.95),inset 0 -6px 8px rgba(0,0,0,.4),0 2px 4px rgba(0,0,0,.45)}
-.sc-rocker-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:6mm;height:3px;border-radius:1.5px;background:#101010;transition:background .14s ease,box-shadow .14s ease}
+.sc-lockwrap{flex:1 1 0;min-width:0;max-width:195px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:5px;background:var(--bk);color:var(--or3);border-radius:10px;padding:7px 9px 8px;box-shadow:0 4px 12px rgba(16,16,16,.28)}
+.sc-locklbl{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10px;line-height:1.15;text-transform:uppercase;letter-spacing:.03em;pointer-events:none}
+.sc-locklbl span{white-space:nowrap}
+.sc-locklbl .sc-lk-off{font-weight:800;color:var(--or)}
+.sc-locklbl .sc-lk-on{font-weight:600;color:var(--or2);opacity:.65}
+.sc-lockwrap.on .sc-locklbl .sc-lk-off{font-weight:600;color:var(--or2);opacity:.65}
+.sc-lockwrap.on .sc-locklbl .sc-lk-on{font-weight:800;color:#ff4d4d;opacity:1}
+.sc-rocker{width:100%;max-width:146px;height:32px;padding:2px;border:1.5px solid #2b2118;border-radius:6px;background:#141414;box-shadow:inset 0 1px 2px rgba(0,0,0,.85),0 2px 6px rgba(0,0,0,.35);cursor:pointer;display:flex;align-items:stretch;justify-content:stretch;touch-action:manipulation}
+.sc-rocker-key{width:100%;height:100%;border-radius:4px;position:relative;display:block;background:linear-gradient(90deg,#9f9180 0%,#c8bba9 46%,#e8dfd2 53%,#fffaf2 100%);box-shadow:inset 6px 0 8px rgba(0,0,0,.38),inset -2px 0 2px rgba(255,255,255,.95),0 1px 0 rgba(255,255,255,.15);transition:background .14s ease,box-shadow .14s ease}
+.sc-rocker.on .sc-rocker-key{background:linear-gradient(90deg,#fffaf2 0%,#ede2d4 47%,#cbbba7 54%,#9c8d7b 100%);box-shadow:inset 2px 0 2px rgba(255,255,255,.95),inset -6px 0 8px rgba(0,0,0,.4),0 2px 4px rgba(0,0,0,.45)}
+.sc-rocker-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:3px;height:16px;border-radius:1.5px;background:#101010;transition:background .14s ease,box-shadow .14s ease}
 .sc-rocker.on .sc-rocker-mark{background:#e11d1d;box-shadow:0 0 6px rgba(255,32,32,.85)}
-@media(min-width:560px){
-.sc-locklbl{right:auto;left:50%;transform:translateX(-50%);width:124px;text-align:center}
-}
 .sc-zbar{display:flex;align-items:center;gap:8px;width:min(480px,100%);background:var(--bk);color:var(--or2);border-radius:8px;padding:6px 10px}
 .sc-zbar span{font-size:12px;font-weight:700;min-width:32px;text-align:center;font-variant-numeric:tabular-nums}
 .sc-zbar input[type="range"]{flex:1;height:26px;padding:0;background:transparent;border:0;accent-color:var(--or);cursor:pointer}
@@ -262,7 +264,7 @@ input[type="file"]{height:auto;padding:6px 8px}
 <details class="cd guide" open><summary><span>ℹ Qué puedes cambiar en Datos</span><span>▾</span></summary><p>Edita el nombre del arma, los parámetros del proyectil (BC simple o por tramos), altura del visor, zero, <b>aumentos mín./máx.</b>, atmósfera, viento y efectos. También puedes calibrar la velocidad inicial con disparos reales, duplicar o eliminar el arma.</p></details>
 <div class="cd pn-bar"><div class="pn-top"><label>Nombre del arma<input id="pn" placeholder="Ej.: Remington 700, Tikka T3, Blaser R8…"></label><select class="pn-sel" id="pn-sel" style="display:none" aria-label="Elegir foto del arma"></select><button type="button" class="bt pn-up" id="pn-next" title="Probar otra foto" style="display:none">↻ Otra</button><label class="bt pn-up" for="pn-file" title="Subir o cambiar foto del rifle">Subir foto</label><input id="pn-file" type="file" accept="image/*" style="display:none"></div><div class="pn-th" id="pn-th" style="display:none"><img id="pn-img" alt="Foto del rifle" referrerpolicy="no-referrer"><button type="button" class="pn-rm" id="pn-rm" title="Quitar foto" aria-label="Quitar foto">✕</button></div><p class="pn-st" id="pn-st"></p></div>
 <div id="fm"></div>
-<div class="cd"><h3>Calibrar con tu fuego real</h3><div class="g">
+<div class="cd" id="cal-card"><h3>Calibrar con tu fuego real</h3><p class="lg" id="cal-lock" style="display:none;margin:0 0 8px;color:#7f1d1d;font-weight:600">🔒 Función Premium: activa tu clave en «Mis armas» para desbloquearla.</p><div class="g">
 <label>Distancia (m)<input id="tD" type="number" inputmode="decimal" value="600"></label>
 <label>Elevación real (mil)<input id="tM" type="number" inputmode="decimal" step=".01" placeholder="p. ej. 3.9"></label>
 </div><p class="lg" style="margin:8px 0">Dispara sin viento a larga distancia, anota los mil que necesitaste y ajusta la velocidad inicial.</p><button class="bt" id="tB">Ajustar velocidad inicial</button><div class="ms"></div></div>
@@ -274,12 +276,12 @@ input[type="file"]{height:auto;padding:6px 8px}
 <div id="v-scope" class="vw">
 <div id="sc-lock" class="cd" style="display:none">
 <div class="pw" style="margin-top:0">
-<p><b>Visor bloqueado · Fin de prueba (6 días)</b><br>Tu prueba gratuita de 6 días ha finalizado. Desbloquea el <b>Visor completo</b>, los campos balísticos avanzados y alcances hasta 3.500 m por <b>10 € (pago único de por vida)</b>.</p>
+<p><b>Visor bloqueado · Fin de prueba (7 días)</b><br>Tu prueba gratuita de 1 semana ha finalizado. Desbloquea el <b>Visor completo</b>, los campos balísticos avanzados y alcances hasta 3.500 m por <b>10 € (pago único de por vida)</b>.</p>
 <button type="button" class="bt o" id="sc-up" style="width:100%">Pasar a Premium (10 € · pago único)</button>
 </div>
 </div>
 <div id="sc-pro" style="display:block">
-<details class="cd guide" open><summary><span>ℹ Qué puedes hacer en Visor</span><span>▾</span></summary><p>Elige distancia, diana, plano focal, tipo de retícula y límites de aumento; sube o baja aumentos con <b>+ / −</b> o el deslizador; <b>arrastra o toca dentro de la lente</b> para mover y centrar la diana (o usa la llave inferior derecha para fijar/liberar el objetivo); y usa los mandos inferiores de <b>Elev.</b>, <b>Deriva</b> y <b>Aumento</b> para ajustar clics y zoom.</p></details>
+<details class="cd guide" open><summary><span>ℹ Qué puedes hacer en Visor</span><span>▾</span></summary><p>Elige distancia, diana, plano focal, tipo de retícula y límites de aumento; sube o baja aumentos con <b>+ / −</b> o el deslizador; <b>arrastra o toca dentro de la lente</b> para mover y centrar la diana (o usa el interruptor superior derecho para fijar/liberar el objetivo); y usa los mandos inferiores de <b>Elev.</b>, <b>Deriva</b> y <b>Aumento</b> para ajustar clics y zoom.</p></details>
 <div class="sg"><button class="bt on" data-u="mil">Mil</button><button class="bt" data-u="moa">MOA</button></div>
 <div class="cd"><div class="g">
 <label>Diana en visor<select id="sc-tg"></select></label>
@@ -292,7 +294,16 @@ input[type="file"]{height:auto;padding:6px 8px}
 <div class="cd sc-box">
 <div id="sc-sum" class="sc-top">
 <svg id="sc-svg" class="sc-svg" viewBox="0 0 320 320" aria-label="Retícula de visor balístico"></svg>
-<label class="sc-dbox" for="sc-d"><span>Distancia al objetivo</span><select id="sc-d"></select></label>
+<div class="sc-drow">
+<label class="sc-dbox" for="sc-d"><span>Distancia objetivo</span><select id="sc-d"></select></label>
+<div id="sc-lockwrap" class="sc-lockwrap">
+<div id="sc-locklbl" class="sc-locklbl">
+<span class="sc-lk-off">Diana libre</span>
+<span class="sc-lk-on">Fijar diana</span>
+</div>
+<button type="button" id="sc-lock-btn" class="sc-rocker" role="switch" aria-checked="false" aria-labelledby="sc-locklbl" title="Fijar el objetivo / Liberar el movimiento del objetivo"><span class="sc-rocker-key"><span class="sc-rocker-mark"></span></span></button>
+</div>
+</div>
 <div class="sc-ctrls">
 <div class="sc-left" id="sc-left">
 <div class="sc-el" aria-label="Elevación vertical">
@@ -321,13 +332,6 @@ input[type="file"]{height:auto;padding:6px 8px}
 <button type="button" id="sc-zp" class="sc-zbtn" aria-label="Subir aumentos">+</button>
 <button type="button" id="sc-zm" class="sc-zbtn" aria-label="Bajar aumentos">−</button>
 <span id="sc-zr" class="sc-zlim">—</span>
-</div>
-<div id="sc-lockwrap" class="sc-lockwrap">
-<div id="sc-locklbl" class="sc-locklbl">
-<span class="sc-lk-on">Fijar el objetivo</span>
-<span class="sc-lk-off">Liberar el movimiento del objetivo</span>
-</div>
-<button type="button" id="sc-lock-btn" class="sc-rocker" role="switch" aria-checked="false" aria-labelledby="sc-locklbl" title="Fijar el objetivo / Liberar el movimiento del objetivo"><span class="sc-rocker-key"><span class="sc-rocker-mark"></span></span></button>
 </div>
 </div>
 </div>
@@ -376,7 +380,7 @@ input[type="file"]{height:auto;padding:6px 8px}
 <label>Cada (m)<input id="rms" type="number" inputmode="decimal" step="5"></label>
 </div>
 <div id="rm-warn" class="pw" style="display:none">
-<p><b>Límite gratuito: 300 m</b><br>Tu prueba gratuita de 6 días ha terminado. En la versión gratuita el alcance máximo es de 300 m. Pasa a Premium por <b>10 € (pago único de por vida)</b> para calcular hasta 3.500 m y desbloquear todas las funciones.</p>
+<p><b>Límite gratuito: 300 m</b><br>Tu prueba gratuita de 1 semana ha terminado. En la versión gratuita el alcance máximo es de 300 m. Pasa a Premium por <b>10 € (pago único de por vida)</b> para calcular hasta 3.500 m y desbloquear todas las funciones.</p>
 <button type="button" class="bt o" id="rm-up" style="width:100%">Pasar a Premium · 10 € (pago único)</button>
 </div>
 <div class="md-ft">
@@ -490,8 +494,8 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 const COBRO_ACTIVO = false;
 const PRECIO_PREMIUM = "10 €";
 const BUY = "";
-const TRIAL_DAYS = 6;
-const LOCK=["la","az","le","v1","b2","v2","b3","w2d","w2s","w2h","w3d","w3s","w3h"];let LIC={pro:true,paid:false,trial:true,trialDays:6,trialEnd:0,gps:false,exp:""};
+const TRIAL_DAYS = 7;
+const LOCK=["bl","blr","al","hu","la","az","le","v1","b2","v2","b3","w2d","w2s","w2h","w3d","w3s","w3h"];let LIC={pro:true,paid:false,trial:true,trialDays:7,trialEnd:0,gps:false,exp:""};
 const v=k=>{if(!LIC.pro&&LOCK.includes(k))return null;const x=parseFloat(S[k]);return isNaN(x)?null:(k==="r1"?Math.min(x,LIC.pro?3500:300):x)};
 function cd(tab,m){let lo=0,hi=tab.length-1;if(m<=tab[0][0])return tab[0][1];if(m>=tab[hi][0])return tab[hi][1];while(hi-lo>1){const k=(lo+hi)>>1;if(tab[k][0]<=m)lo=k;else hi=k}const a=tab[lo],b=tab[hi];return a[1]+(b[1]-a[1])*(m-a[0])/(b[0]-a[0])}
 function rho(Tc,Ph,RH){const T=Tc+273.15,es=6.1078*Math.pow(10,7.5*Tc/(Tc+237.3)),pv=es*RH/100;return (Ph-pv)*100/(287.058*T)+pv*100/(461.495*T)}
@@ -556,6 +560,37 @@ list.forEach((u,i)=>{o+=`<option value="${i}"${!p.imgManual&&p.img===u?" selecte
 o+=`<option value="__search__">↻ Buscar otras</option>`;
 if(p.img)o+=`<option value="__none__">Quitar foto</option>`;
 return o}
+function getImgContentBox(im){
+try{
+const nw=im.naturalWidth||0,nh=im.naturalHeight||0;if(nw<40||nh<20)return null;
+const sc=Math.min(1,200/nw),w=Math.max(16,Math.round(nw*sc)),h=Math.max(16,Math.round(nh*sc));
+const cv=document.createElement("canvas");cv.width=w;cv.height=h;
+const ctx=cv.getContext("2d");ctx.drawImage(im,0,0,w,h);
+const d=ctx.getImageData(0,0,w,h).data;
+const px=(x,y)=>{const i=(y*w+x)*4;return [d[i],d[i+1],d[i+2]]};
+const corners=[px(0,0),px(w-1,0),px(0,h-1),px(w-1,h-1)];
+const bg=[0,1,2].map(k=>Math.round(corners.reduce((a,c)=>a+c[k],0)/4));
+let x0=w,x1=-1,y0=h,y1=-1;
+for(let y=0;y<h;y++){for(let x=0;x<w;x++){
+const i=(y*w+x)*4,diff=Math.abs(d[i]-bg[0])+Math.abs(d[i+1]-bg[1])+Math.abs(d[i+2]-bg[2]);
+if(diff>26){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}}
+if(x1<=x0||y1<=y0)return null;
+return {x0:x0/w,x1:(x1+1)/w,y0:y0/h,y1:(y1+1)/h,cw:(x1-x0+1)/w,ch:(y1-y0+1)/h,r:((x1-x0+1)/w*nw)/((y1-y0+1)/h*nh)}
+}catch(e){return null}}
+function autoTrimImg(im){
+if(!im||im.dataset.trimmed==="1")return;
+im.dataset.trimmed="1";
+const b=getImgContentBox(im);
+if(!b||(b.cw>0.88&&b.ch>0.82))return;
+try{
+const nw=im.naturalWidth||0,nh=im.naturalHeight||0;
+const sx=Math.max(0,Math.floor(b.x0*nw)-4),sy=Math.max(0,Math.floor(b.y0*nh)-4);
+const sw=Math.min(nw-sx,Math.ceil(b.cw*nw)+8),sh=Math.min(nh-sy,Math.ceil(b.ch*nh)+8);
+if(sw<40||sh<16)return;
+const cv=document.createElement("canvas");cv.width=sw;cv.height=sh;
+cv.getContext("2d").drawImage(im,sx,sy,sw,sh,0,0,sw,sh);
+im.src=cv.toDataURL("image/png");
+}catch(e){}}
 function renderRifleImg(){
 const th=$("pn-th"),im=$("pn-img"),nx=$("pn-next"),sel=$("pn-sel");
 if(!th||!im)return;
@@ -564,32 +599,49 @@ if(sel){
 if(P&&((P.imgList&&P.imgList.length)||P.imgManual)){sel.innerHTML=buildPhotoSelectOpts(P);sel.style.display="block"}
 else sel.style.display="none";
 }
-if(P&&P.img){im.referrerPolicy="no-referrer";im.onerror=()=>{th.style.display="none"};im.src=hiResImg(P.img);th.style.display="flex"}
-else{im.onerror=null;im.removeAttribute("src");th.style.display="none"}}
+if(P&&P.img){
+const src=hiResImg(P.img);
+delete im.dataset.trimmed;
+im.referrerPolicy="no-referrer";
+if(/^https?:/i.test(src))im.crossOrigin="anonymous";else im.removeAttribute("crossOrigin");
+im.onload=()=>autoTrimImg(im);
+im.onerror=()=>{if(im.hasAttribute("crossOrigin")){im.removeAttribute("crossOrigin");im.src=src}else th.style.display="none"};
+im.src=src;th.style.display="flex"}
+else{im.onload=null;im.onerror=null;im.removeAttribute("crossOrigin");im.removeAttribute("src");th.style.display="none"}}
 function setRifleStatus(t){const s=$("pn-st");if(!s)return;s.textContent=t||"";s.style.display=t?"block":"none"}
+function clearStaleImg(p){
+if(!p||p.imgManual||p.imgVer===6)return false;
+if(p.img||(Array.isArray(p.imgList)&&p.imgList.length)){delete p.img;delete p.imgList;delete p.imgMsg;return true}
+return false}
 function home(){
 const hmMsg=$("hm-msg");if(hmMsg){hmMsg.style.display="none";hmMsg.textContent=""}
+let cleared=false;
+DB.profiles.forEach(p=>{if(clearStaleImg(p))cleared=true});
+if(cleared)save();
 $("pl").innerHTML=DB.profiles.map(p=>{
 const busy=IMG_BUSY.has(p.id),list=Array.isArray(p.imgList)?p.imgList:[];
 const hasOpts=list.length>0||p.imgManual;
 const selHtml=hasOpts?`<select class="pf-sel" data-psel="${p.id}" aria-label="Cambiar foto de ${esc(p.name)}">${buildPhotoSelectOpts(p)}</select>`:`<button type="button" class="pf-btn sec" data-pfind="${p.id}">↻ Buscar foto</button>`;
 const stTxt=busy?"Buscando imágenes…":(p.imgMsg||"");
-return `<div class="pf-card"><button type="button" class="pf" data-id="${p.id}"><span class="pf-info"><b>${esc(p.name)}</b><small>${p.data.bc&&p.data.mv?esc(p.data.mu||"Sin munición indicada")+" · "+esc(p.data.gr)+" gr · "+esc(p.data.mod)+" "+esc(p.data.bc)+" · "+esc(p.data.mv)+" m/s":"Datos sin completar"}</small></span><span class="pf-r">${p.img?`<img class="pf-img" src="${esc(hiResImg(p.img))}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">`:""}<span aria-hidden="true">›</span></span></button><div class="pf-tools">${selHtml}<label class="pf-btn">Subir foto<input type="file" accept="image/*" data-pup="${p.id}" style="display:none"></label>${stTxt?`<span class="pf-st">${esc(stTxt)}</span>`:""}</div></div>`}).join("")||`<div class="cd">Añade tu primera arma para empezar.</div>`;
-DB.profiles.forEach(p=>{if(!p.img&&!p.imgManual&&p.imgSkip!==p.name&&p.imgQuery!==p.name&&!IMG_BUSY.has(p.id)&&p.name&&p.name!=="Sin nombre"&&p.name!=="Arma nueva")updateRiflePhotoFor(p,p.name,false)})}
+const imgSrc=p.img?hiResImg(p.img):"";
+const imgTag=imgSrc?`<div class="pf-media"><img class="pf-img" src="${esc(imgSrc)}" alt="" referrerpolicy="no-referrer"${/^https?:/i.test(imgSrc)?' crossorigin="anonymous"':""} onload="autoTrimImg(this)" onerror="if(this.hasAttribute('crossorigin')){this.removeAttribute('crossorigin');this.src=this.src}else{this.parentNode.style.display='none'}"></div>`:"";
+return `<div class="pf-card"><button type="button" class="pf" data-id="${p.id}"><span class="pf-top"><span class="pf-info"><b>${esc(p.name)}</b><small>${p.data.bc&&p.data.mv?esc(p.data.mu||"Sin munición indicada")+" · "+esc(p.data.gr)+" gr · "+esc(p.data.mod)+" "+esc(p.data.bc)+" · "+esc(p.data.mv)+" m/s":"Datos sin completar"}</small></span><span class="pf-r" aria-hidden="true">›</span></span>${imgTag}</button><div class="pf-tools">${selHtml}<label class="pf-btn">Subir foto<input type="file" accept="image/*" data-pup="${p.id}" style="display:none"></label>${stTxt?`<span class="pf-st">${esc(stTxt)}</span>`:""}</div></div>`}).join("")||`<div class="cd">Añade tu primera arma para empezar.</div>`;
+DB.profiles.forEach(p=>{if((!p.img||p.imgVer!==6)&&!p.imgManual&&p.imgSkip!==p.name&&(p.imgQuery!==p.name||p.imgVer!==6)&&!IMG_BUSY.has(p.id)&&p.name&&p.name!=="Sin nombre"&&p.name!=="Arma nueva")updateRiflePhotoFor(p,p.name,false)})}
 function openP(id,skipModal){
 P=DB.profiles.find(p=>p.id===id);if(!P)return;
+if(clearStaleImg(P))save();
 S=Object.assign(dflt(),P.data);P.data=S;SC={d:null,el:0,hz:0,z:null,vx:0,vy:0,sc:14,span:10,locked:false};
 const dm=$("dt-msg");if(dm){dm.style.display="none";dm.textContent=""}
 const dlb=$("dl");if(dlb){delete dlb.dataset.c;dlb.textContent="Eliminar arma";b_reset(dlb)}
 const rb=$("rq-box");if(rb)rb.style.display="none";
-$("pn").value=P.name;$("tn").textContent=P.name;renderRifleImg();setRifleStatus(P.imgMsg||"");sync(null);tab("card");go("ap");say("");render();window.scrollTo(0,0);if(!skipModal){openRangeModal();if(!P.img&&!P.imgManual&&P.imgSkip!==P.name&&P.imgQuery!==P.name)updateRiflePhotoFor(P,P.name,true)}}
+$("pn").value=P.name;$("tn").textContent=P.name;renderRifleImg();setRifleStatus(P.imgMsg||"");sync(null);tab("card");go("ap");say("");render();window.scrollTo(0,0);if(!skipModal){openRangeModal();if((!P.img||P.imgVer!==6)&&!P.imgManual&&P.imgSkip!==P.name&&(P.imgQuery!==P.name||P.imgVer!==6))updateRiflePhotoFor(P,P.name,true)}}
 function b_reset(dlb){dlb.textContent="Eliminar arma";dlb.style.background="";dlb.style.color=""}
 function tab(t){["card","data","tab","targets","scope"].forEach(x=>$("v-"+x).classList.toggle("on",x===t));document.querySelectorAll("#nv button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));if(t==="targets")renderTargets();window.scrollTo(0,0)}
 function summary(){
 let ck=S.ck;for(const [,fs] of F)for(const f of fs)if(f[0]==="ck"){const o=f[3].find(o=>String(o[1])===S.ck);if(o)ck=o[0]}
 const q=(x,u)=>x!==""&&x!=null?esc(x)+u:"—";
 const mvRaw=v("mv"),bl=v("bl"),blr=v("blr"),mvEff=(mvRaw!==null&&bl>0&&blr>0&&Math.abs(bl-blr)>=1)?`${effMv(mvRaw).toFixed(0)} m/s (cañón ${esc(S.bl)} mm)`:q(S.mv," m/s");
-const c1=`<span>${q(S.gr," gr")}</span><span>${S.mod?esc(S.mod):"—"} ${q(S.bc,"")}</span><span>${mvEff}</span><span>Zero ${q(S.zd," m")}</span><span>Visor ${q(S.h," mm")}</span>${S.bl?`<span>Cañón ${esc(S.bl)} mm</span>`:""}<span>Clic ${ck?esc(ck):"—"}</span>`;
+const c1=`<span>${q(S.gr," gr")}</span><span>${S.mod?esc(S.mod):"—"} ${q(S.bc,"")}</span><span>${mvEff}</span><span>Zero ${q(S.zd," m")}</span><span>Visor ${q(S.h," mm")}</span>${bl?`<span>Cañón ${esc(bl)} mm</span>`:""}<span>Clic ${ck?esc(ck):"—"}</span>`;
 const wdV=parseFloat(S.wd),wdDeg=isNaN(wdV)?90:Math.round((((wdV%12)+12)%12)*30)%360,wdTxt=isNaN(wdV)?esc(S.wd):(Number.isInteger(wdV)?String(wdV):wdV.toFixed(2).replace(/\.?0+$/,""));
 const c2=`<span>${esc(S.te)} °C</span><span>${S.pr?esc(S.pr)+" hPa":"presión por altitud"}</span><span>Viento ${esc(S.ws)} m/s a las ${wdTxt} h (${wdDeg}°)</span>`;
 document.querySelectorAll(".sm").forEach(e=>{e.querySelector(".sn").textContent=S.mu||"Sin nombre, toca para añadirlo";e.querySelector(".cs").innerHTML=c1;e.querySelector(".cn").innerHTML=c2})}
@@ -1207,15 +1259,53 @@ const cv=document.createElement("canvas");cv.width=w;cv.height=h;
 cv.getContext("2d").drawImage(im,0,0,w,h);
 return cv.toDataURL(isAlpha?"image/png":"image/jpeg",0.85)}
 function verifyImgInfo(src){
-return new Promise(ok=>{const i=new Image();i.referrerPolicy="no-referrer";i.onload=()=>{const w=i.naturalWidth||0,h=i.naturalHeight||0;ok((w>=180&&h>0&&(w/h)>=1.45)?{url:src,w,h,r:w/h}:null)};i.onerror=()=>ok(null);i.src=src})}
+return new Promise(ok=>{
+const tryLoad=(cors)=>{
+const i=new Image();i.referrerPolicy="no-referrer";if(cors)i.crossOrigin="anonymous";
+i.onload=()=>{
+const w=i.naturalWidth||0,h=i.naturalHeight||0;
+if(w<180||h<60){ok(null);return}
+const box=cors?getImgContentBox(i):null;
+if(box){ok((box.cw>=0.35&&box.r>=1.45)?{url:src,w,h,r:box.r}:null)}
+else{ok((w/h>=1.45)?{url:src,w,h,r:w/h}:null)}};
+i.onerror=()=>{if(cors)tryLoad(false);else ok(null)};
+i.src=src};
+tryLoad(/^https?:/i.test(src))})}
+function cleanRifleQuery(raw){
+let q=String(raw||"").trim().replace(/\s+/g," ").replace(/(\d),(\d)/g,"$1.$2");
+q=q.replace(/^(mi\s+rifle|arma\s+nueva)\s+/i,"").trim()||q;
+q=q.replace(/\b(cva|tikka|bergara|sako|browning|remington|winchester|savage|ruger|howa|weatherby|blaser|mauser|sauer|steyr|benelli|beretta|franchi|sabatti|mossberg|marlin|christensen|barrett|haenel|merkel|voere|anschutz|chapuis|zoli|krieghoff|rossi|henry|springfield|daniel)([a-z0-9]{2,})/ig,"$1 $2");
+q=q.replace(/\b(cz|fn|hk)([A-Z0-9][a-zA-Z0-9]*)/g,"$1 $2");
+q=q.replace(/([a-z])([A-Z])/g,"$1 $2");
+let model=q
+.replace(/\bcal(ibre|\.)?\s*[\d.,x-]+/ig," ")
+.replace(/(^|\s)\.?308[-/\s]*(win(chester)?|w)?\b/ig," ")
+.replace(/(^|\s)\.?30[-./]?06(\s*spr(ingfield)?)?\b/ig," ")
+.replace(/(^|\s)\.?300[-/\s]*(wm|win(chester)?(\s*mag)?|wsm|prc|rum|norma|blk|blackout|w)?\b/ig," ")
+.replace(/(^|\s)\.?223[-/\s]*(rem(ington)?|w|nato)?\b/ig," ")
+.replace(/(^|\s)\.?222[-/\s]*(rem(ington)?)?\b/ig," ")
+.replace(/(^|\s)\.?5\.56(\s*x\s*45|\s*nato)?\b/ig," ")
+.replace(/(^|\s)\.?7\.62(\s*x\s*(39|51|54r?))?\b/ig," ")
+.replace(/(^|\s)\.?243[-/\s]*(win(chester)?|w)?\b/ig," ")
+.replace(/(^|\s)\.?270[-/\s]*(win(chester)?|wsm|w)?\b/ig," ")
+.replace(/(^|\s)\.?6\.5[-/\s]*(cm|creedmoor|prc|x\s*55(\s*se)?|x\s*47|grendel)?\b/ig," ")
+.replace(/(^|\s)\.?7\s*mm([-/\s]*(rem\s*mag|rm|prc|08|wsm|x\s*64|x\s*57))?\b/ig," ")
+.replace(/(^|\s)\.?[789]\s*x\s*(57|64|65r?|68|62|74r?)s?\b/ig," ")
+.replace(/(^|\s)\.?338[-/\s]*(lapua(\s*mag(num)?)?|lm|win\s*mag|wm)?\b/ig," ")
+.replace(/(^|\s)\.?22[-/\s]*(lr|wmr|250|rem)\b/ig," ")
+.replace(/(^|\s)\.?17[-/\s]*hmr\b/ig," ")
+.replace(/(^|\s)9\.3\s*x\s*(62|74r?)\b/ig," ")
+.replace(/\s+/g," ").trim();
+if(model.length<3||/^\d+$/.test(model)||/^(rifle|fusil|carabina|arma)$/i.test(model))model="bolt action hunting";
+return {q,model}}
 async function searchRiflePhotoUrls(raw){
 const clean=String(raw||"").trim().replace(/\s+/g," ");
 if(!clean||clean.length<2||/^(mi rifle|arma nueva|sin nombre|rifle|carabina)$/i.test(clean))return [];
-const q=clean.replace(/(\d),(\d)/g,"$1.$2");
-const stop=/^(mi|el|la|los|las|de|del|rifle|fusil|arma|carabina|cal|calibre|win|mag)$/i;
-const toks=q.toLowerCase().split(/[\s\-_/]+/).filter(w=>w.length>=2&&!stop.test(w));
+const {q,model}=cleanRifleQuery(clean);
+const stop=/^(mi|el|la|los|las|de|del|rifle|fusil|arma|carabina|cal|calibre|win|mag|bolt|action|hunting)$/i;
+const toks=model.toLowerCase().split(/[\s\-_/]+/).filter(w=>w.length>=2&&!stop.test(w));
 const bad=/\.svg(\b|\/|\?|$)|\.pdf(\b|\?|$)|\.djvu|logo|flag|bandera|icon|map|seal|coat_of_arms|escudo|emblem|chart|diagram/i;
-const nonGun=/(scope mount|cartridge|cartucho|ammunition|munici[oó]n|bullet|bala|shooting|tiroteo|masacre|manufacturer|fabricante|company|empresa)/i;
+const nonGun=/(scope mount|cartridge|cartucho|ammunition|munici[oó]n|bullet|bala|shooting|tiroteo|masacre|manufacturer|fabricante|company|empresa|peugeot|coche|car\b|automobile|autom[oó]vil|vehicle|veh[ií]culo|sedan|hatchback|coupe|suv\b|truck|cami[oó]n|bus\b|train|locomotive|motorcycle|moto\b|boat|ship|aircraft|avi[oó]n|bicycle|tractor)/i;
 const gunRe=/(rifle|fusil|carabin|firearm|arma|sniper|bolt[- ]action|cerrojo|francotirador|semi[- ]automatic|shotgun|escopeta|precision|hunting|caza)/i;
 const out=[];const add=u=>{if(u&&!bad.test(u)&&!out.includes(u))out.push(u)};
 const wikiSearch=async(host,term,requireTok)=>{
@@ -1228,13 +1318,15 @@ const src=p.thumbnail&&p.thumbnail.source;if(!src||bad.test(src))continue;
 const tl=(p.title||"").toLowerCase(),tx=tl+" "+String(p.description||"").toLowerCase();
 const hasTok=!toks.length||toks.some(t=>tl.includes(t));
 if(requireTok&&!hasTok)continue;
-if(nonGun.test(tx)&&!/rifle|fusil|carbin|sniper/.test(tl))continue;
-if(gunRe.test(tx)||(hasTok&&!nonGun.test(tx)))add(src);
+if(nonGun.test(tx))continue;
+if(gunRe.test(tx))add(src);
 }
 }catch(e){}};
-await wikiSearch("en.wikipedia.org",q,true);
-if(!out.length)await wikiSearch("es.wikipedia.org",q,true);
-if(!out.length&&!/rifle|fusil|carabina/i.test(q))await wikiSearch("en.wikipedia.org",q+" rifle",false);
+if(toks.length){
+await wikiSearch("en.wikipedia.org",model,true);
+if(!out.length)await wikiSearch("es.wikipedia.org",model,true);
+if(!out.length&&!/rifle|fusil|carabina/i.test(model))await wikiSearch("en.wikipedia.org",model+" rifle",false);
+}
 if(out.length<3){
 const commonsSearch=async term=>{
 try{
@@ -1244,11 +1336,11 @@ const j=await r.json(),pages=Object.values((j.query&&j.query.pages)||{}).sort((a
 for(const p of pages){
 const ii=p.imageinfo&&p.imageinfo[0],src=ii&&(ii.thumburl||ii.url);
 const tl=(p.title||"").toLowerCase();
-if(!src||bad.test(src)||bad.test(tl)||/cartridge|ammo|bullet|headstamp|shell|casing|box|package/.test(tl))continue;
-if(!toks.length||toks.some(t=>tl.includes(t))||/rifle|fusil|carbine|gun|sniper/.test(tl))add(src);
+if(!src||bad.test(src)||bad.test(tl)||nonGun.test(tl)||/cartridge|ammo|bullet|headstamp|shell|casing|box|package/.test(tl))continue;
+if(/rifle|fusil|carbine|gun|sniper|firearm/.test(tl)&&(!toks.length||toks.some(t=>tl.includes(t))))add(src);
 }
 }catch(e){}};
-await commonsSearch(/rifle|fusil/i.test(q)?q:q+" rifle");
+await commonsSearch(/rifle|fusil/i.test(model)?model:model+" rifle");
 if(!out.length&&toks.length>1)await commonsSearch(toks[0]+" rifle");
 }
 return out.slice(0,6)}
@@ -1257,7 +1349,7 @@ async function updateRiflePhotoFor(prof,name,force,cycleNext){
 if(!prof)return;
 const clean=String(name||"").trim();
 if(!clean||clean==="Sin nombre"||clean==="Arma nueva"){delete prof.imgMsg;if(P===prof){renderRifleImg();setRifleStatus("")}return}
-if(!force&&!cycleNext&&(prof.imgManual||prof.imgSkip===clean||(prof.imgQuery===clean&&prof.imgVer===4)))return;
+if(!force&&!cycleNext&&(prof.imgManual||prof.imgSkip===clean||(prof.imgQuery===clean&&prof.imgVer===6)))return;
 if(cycleNext&&Array.isArray(prof.imgList)&&prof.imgList.length>1){
 const idx=prof.imgList.indexOf(prof.img);
 prof.img=prof.imgList[(idx+1)%prof.imgList.length];
@@ -1270,19 +1362,19 @@ const seq=(pnSeqMap.get(prof.id)||0)+1;pnSeqMap.set(prof.id,seq);
 IMG_BUSY.add(prof.id);
 if(P===prof)setRifleStatus("Buscando imágenes horizontales…");
 if($("hm").classList.contains("on")&&!document.activeElement?.matches?.("[data-psel]"))home();
-const qBase=clean.replace(/^(mi\s+rifle|arma\s+nueva)\s+/i,"").trim()||clean;
-const q=qBase.replace(/\s+/g," ").replace(/(\d),(\d)/g,"$1.$2");
-const qRifle=/\b(rifle|fusil|carabin|escopeta|shotgun)\b/i.test(q)?q:q+" rifle";
+const {q,model}=cleanRifleQuery(clean);
+const qRifle=/\b(rifle|fusil|carabin|escopeta|shotgun)\b/i.test(model)?model:model+" rifle";
+const neg=" -car -peugeot -coche -auto -vehicle -automobile -moto -ammo -cartridge";
 const bing=t=>`https://tse1.mm.bing.net/th?q=${encodeURIComponent(t)}&w=640&p=0`;
-const studio=[...new Set([`${qRifle} side view png`,`${qRifle} png`,`${q} png`,`${q} white background`,`${qRifle} side profile`,`${qRifle} side`,qRifle,q])].map(bing);
-const [rStudio,rWiki]=await Promise.all([Promise.all(studio.map(verifyImgInfo)),searchRiflePhotoUrls(qBase).then(l=>Promise.all(l.map(verifyImgInfo)))]);
+const studio=[...new Set([`${qRifle} firearm${neg}`,`${qRifle} stock barrel${neg}`,`${model} gunsinternational`,`${model} hunting rifle${neg}`,`${qRifle} bolt action firearm${neg}`])].map(bing);
+const [rStudio,rWiki]=await Promise.all([Promise.all(studio.map(verifyImgInfo)),searchRiflePhotoUrls(clean).then(l=>Promise.all(l.map(verifyImgInfo)))]);
 IMG_BUSY.delete(prof.id);
 if(pnSeqMap.get(prof.id)!==seq)return;
 const all=[];const seen=new Set();
 for(const it of [...rStudio,...rWiki]){if(it&&!seen.has(it.url)){seen.add(it.url);all.push(it)}}
 const wide=all.filter(x=>x.r>=1.75),horiz=all.filter(x=>x.r<1.75&&x.r>=1.45);
 const list=[...wide,...horiz].map(x=>x.url).slice(0,6);
-prof.imgQuery=clean;prof.imgVer=4;
+prof.imgQuery=clean;prof.imgVer=6;
 if(!list.length){
 prof.imgList=[];if(!prof.imgManual)delete prof.img;
 prof.imgMsg="No se han encontrado imágenes.";
@@ -1347,6 +1439,7 @@ $("rq").onchange=e=>{const rb=$("rq-box");if(e.target.value==="otro"){if(rb){rb.
 $("rq-ok").onclick=()=>{const a=parseFloat(String($("rq-in").value).replace(",","."));if(!(a>=5&&a<=1000))return;$("rq-box").style.display="none";S.rs=String(a);sync(null);save();render()};
 document.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{DB.eu=b.dataset.e;save();render()});
 $("tB").onclick=()=>{
+if(!LIC.pro){say("Calibrar con tu fuego real es una función Premium. Activa tu clave en Mis armas.");return}
 const D=parseFloat($("tD").value),M=parseFloat($("tM").value),mv0=v("mv");
 if(!D||isNaN(M)||!mv0){say("Indica la distancia y los mil reales para calibrar.");return}
 let lo=mv0*.7,hi=mv0*1.3;
@@ -1368,7 +1461,7 @@ document.addEventListener("click",e=>{if(e.target.closest(".eb"))tab("data")});
 const PUB={"kty":"EC","x":"XRj-Yij2uZb65r-9QWOvZH5G3KiM99XYCSvwcpH7PiA","y":"SxhYHgV4fTHFA-IX3oZMY1D83m571RymvrCe9PJl5EE","crv":"P-256"};
 const b64u=x=>Uint8Array.from(atob(x.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
 async function chkLic(key){try{const [p,g]=String(key).trim().split(".");const k=await crypto.subtle.importKey("jwk",PUB,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(g),b64u(p)))return null;return JSON.parse(new TextDecoder().decode(b64u(p)))}catch(e){return null}}
-function lockUI(){document.querySelectorAll("[data-k]").forEach(e=>{const k=e.dataset.k,lk=!LIC.pro&&LOCK.includes(k),l=e.closest("label");e.disabled=lk;if(l){l.style.opacity=lk?".55":"";l.title=lk?"Función Premium":""}})}
+function lockUI(){document.querySelectorAll("[data-k]").forEach(e=>{const k=e.dataset.k,lk=!LIC.pro&&LOCK.includes(k),l=e.closest("label");e.disabled=lk;if(l){l.style.opacity=lk?".55":"";l.title=lk?"Función Premium":""}});const calLk=!LIC.pro;["tD","tM","tB"].forEach(id=>{const el=$(id);if(el){el.disabled=calLk;const lb=el.closest("label");if(lb){lb.style.opacity=calLk?".55":"";lb.title=calLk?"Función Premium":""}}});if($("tB"))$("tB").style.opacity=calLk?".55":"";if($("cal-lock"))$("cal-lock").style.display=calLk?"block":"none"}
 const canPay=()=>COBRO_ACTIVO&&!!BUY;
 function licUI(){
 const e=LIC.exp?LIC.exp.split("-").reverse().join("/"):"",pr=PRECIO_PREMIUM?`${PRECIO_PREMIUM}, `:"";
@@ -1376,8 +1469,8 @@ const te=LIC.trialEnd?new Date(LIC.trialEnd).toLocaleDateString("es-ES"):"";
 $("ls").textContent=LIC.paid
 ?("Premium activo. "+(LIC.gps?"Tiempo con GPS activo hasta el "+e+".":LIC.exp?"El tiempo con GPS caducó el "+e+".":"Tiempo con GPS no incluido."))
 :LIC.trial
-?(`Prueba gratuita de 6 días activa (quedan ${LIC.trialDays} ${LIC.trialDays===1?"día":"días"}, hasta el ${te}): todas las funciones y el Visor están desbloqueados. Después, si no compras (${PRECIO_PREMIUM}, pago único), se bloquearán los campos avanzados y el Visor.`+(canPay()?"":` Venta Premium (${pr}pago único): disponible próximamente.`))
-:("Prueba de 6 días finalizada: los campos avanzados y el Visor están bloqueados (1 arma, tabla hasta 300 m)."+(canPay()?` Activa tu clave o pasa a Premium por ${PRECIO_PREMIUM} (pago único).`:` Pega tu clave o pasa a Premium (${pr}pago único): disponible próximamente.`));
+?(`Prueba gratuita de 7 días activa (quedan ${LIC.trialDays} ${LIC.trialDays===1?"día":"días"}, hasta el ${te}): todas las funciones y el Visor están desbloqueados. Después, si no compras (${PRECIO_PREMIUM}, pago único), se bloquearán los campos avanzados y el Visor.`+(canPay()?"":` Venta Premium (${pr}pago único): disponible próximamente.`))
+:("Prueba de 7 días finalizada: los campos avanzados y el Visor están bloqueados (1 arma, tabla hasta 300 m)."+(canPay()?` Activa tu clave o pasa a Premium por ${PRECIO_PREMIUM} (pago único).`:` Pega tu clave o pasa a Premium (${pr}pago único): disponible próximamente.`));
 $("lb").textContent=PRECIO_PREMIUM?`Comprar Premium (${PRECIO_PREMIUM} · pago único)`:"Comprar Premium";
 $("lb").style.display=canPay()?"":"none";
 if($("sc-up"))$("sc-up").textContent=canPay()?(PRECIO_PREMIUM?`Pasar a Premium (${PRECIO_PREMIUM} · pago único)`:"Pasar a Premium (pago único)"):`Pasar a Premium (${PRECIO_PREMIUM} · pago único)`;
