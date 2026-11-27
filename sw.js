@@ -1,4 +1,4 @@
-const CACHE = "balistica-v3";
+const CACHE = "balistica-v6";
 const SHELL = [
   "/",
   "/index.html",
