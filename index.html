@@ -219,7 +219,9 @@ textarea{font:16px/1.35 system-ui,sans-serif;width:100%;color:var(--tx);backgrou
 .dope-card{border-left:8px solid var(--bk)}.dope-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.dope-dist{font-size:26px;font-weight:900}.dope-date{font-weight:700;color:#6b4423}
 .dope-main{font-size:18px;line-height:1.55;margin:6px 0}.dope-main b{font-size:20px}.dope-meta{line-height:1.55;color:#4a3320}.dope-cmp{background:#fff9f2;border:1.5px solid #16a34a;border-radius:8px;padding:9px;margin-top:9px;line-height:1.5}.dope-lock{color:#b91c1c;font-weight:700}
 .dope-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.dope-actions button{padding:14px}.dope-del{background:#b91c1c!important;color:#fff!important}
-.dope-big{width:100%;padding:16px;font-size:18px}.dope-msg{font-weight:700;margin:8px 0 0}</style>
+.dope-big{width:100%;padding:16px;font-size:18px}.dope-msg{font-weight:700;margin:8px 0 0}
+.dope-photo{display:block;width:100%;padding:0;margin-top:10px;border:3px solid var(--bk);border-radius:12px;overflow:hidden;background:#111;cursor:pointer}.dope-photo img{display:block;width:100%;max-height:320px;object-fit:contain}.dope-photo span{display:block;padding:12px;background:#fff9f2;font-size:16px;font-weight:800;color:var(--tx)}
+#dope-photo-view{position:fixed;inset:0;z-index:999;background:#000e;display:none;flex-direction:column;padding:14px;box-sizing:border-box}#dope-photo-view.on{display:flex}#dope-photo-view img{flex:1;min-height:0;width:100%;object-fit:contain}#dope-photo-close{width:100%;padding:16px;font-size:18px;margin-top:12px}</style>
 </head>
 <body>
 <section id="sp" class="screen on">
@@ -235,7 +237,7 @@ textarea{font:16px/1.35 system-ui,sans-serif;width:100%;color:var(--tx);backgrou
 <div id="pl"></div>
 <div class="cd ad"><label>Nueva arma<input id="nn" placeholder="Ej.: 6,5 Creedmoor"></label><button type="button" class="bt" id="ad">Añadir</button></div>
 <div class="cd" id="hm-msg" style="display:none;background:#fff1f2;border:1.5px solid #b91c1c;color:#7f1d1d;font-size:14px;font-weight:600"></div>
-<div class="cd" id="lc"><b>Licencia</b><p class="lg" id="ls" style="margin:6px 0"></p><div style="display:flex;gap:8px"><input id="lk" placeholder="Pega aquí tu clave" autocomplete="off"><button class="bt" id="la">Activar</button></div><button class="bt o" id="lb" style="display:none;width:100%;margin-top:8px">Comprar Premium</button><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button type="button" class="bt" id="exp-p" style="flex:1">Exportar perfiles 🔒</button><label class="bt" style="flex:1;text-align:center">Importar perfiles 🔒<input id="imp-p" type="file" accept="application/json,.json" style="display:none"></label><button type="button" class="bt" id="print-card" style="flex:1">Tarjeta imprimible 🔒</button></div><p class="lg" id="exp-msg" style="margin:6px 0 0"></p><p class="lg" style="margin:8px 0 0"><b>Prueba Premium gratuita de 15 días</b> desde el primer uso, con todo desbloqueado. Al caducar, vuelta a la versión gratuita capada salvo licencia.<br><b>Gratis para empezar:</b> 1 arma, cálculo básico (caída, viento, temperatura, presión y humedad), tabla mil/MOA hasta 600 m, BC simple y visor con retículas y dianas básicas y biblioteca de balas en .22 LR, .222 Remington y .243 Winchester, agrupación por foto hasta 5 impactos (extreme spread y POI) y cuaderno DOPE hasta 20 registros por arma.<br><b>Premium · 6 € una sola vez, de por vida, sin suscripciones:</b> armas ilimitadas, alcances hasta 3.500 m, BC por tramos, Coriolis y azimut, deriva por giro (spin drift), calibración con fuego real, tabla completa con clics, energía, Mach y zona transónica, las 41 retículas, dianas propias, biblioteca completa de balas, exportar/importar perfiles, tarjeta imprimible, agrupación avanzada por foto (más de 5 impactos, mean radius y corrección en clics) y cuaderno DOPE ilimitado con comparación con la predicción REX y exportación CSV/JSON.</p></div>
+<div class="cd" id="lc"><b>Licencia</b><p class="lg" id="ls" style="margin:6px 0"></p><div style="display:flex;gap:8px"><input id="lk" placeholder="Pega aquí tu clave" autocomplete="off"><button class="bt" id="la">Activar</button></div><button class="bt o" id="lb" style="display:none;width:100%;margin-top:8px">Comprar Premium</button><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button type="button" class="bt" id="exp-p" style="flex:1">Exportar perfiles 🔒</button><label class="bt" style="flex:1;text-align:center">Importar perfiles 🔒<input id="imp-p" type="file" accept="application/json,.json" style="display:none"></label><button type="button" class="bt" id="print-card" style="flex:1">Tarjeta imprimible 🔒</button></div><p class="lg" id="exp-msg" style="margin:6px 0 0"></p><p class="lg" style="margin:8px 0 0"><b>Prueba Premium gratuita de 15 días</b> desde el primer uso, con todo desbloqueado. Al caducar, vuelta a la versión gratuita capada salvo licencia.<br><b>Gratis para empezar:</b> 1 arma, cálculo básico (caída, viento, temperatura, presión y humedad), tabla mil/MOA hasta 600 m, BC simple y visor con retículas y dianas básicas y biblioteca de balas en .22 LR, .222 Remington y .243 Winchester, agrupación por foto hasta 5 impactos (extreme spread y POI, con botón «Guardar en DOPE» y foto miniatura) y cuaderno DOPE hasta 20 registros por arma.<br><b>Premium · 6 € una sola vez, de por vida, sin suscripciones:</b> armas ilimitadas, alcances hasta 3.500 m, BC por tramos, Coriolis y azimut, deriva por giro (spin drift), calibración con fuego real, tabla completa con clics, energía, Mach y zona transónica, las 41 retículas, dianas propias, biblioteca completa de balas, exportar/importar perfiles, tarjeta imprimible, agrupación avanzada por foto (más de 5 impactos, mean radius y corrección en clics, también al guardar en DOPE) y cuaderno DOPE ilimitado con comparación con la predicción REX y exportación CSV/JSON.</p></div>
 </section>
 
 <section id="ap" class="screen app">
@@ -398,7 +400,7 @@ textarea{font:16px/1.35 system-ui,sans-serif;width:100%;color:var(--tx);backgrou
 <div id="tg-grid" class="tg-grid"></div>
 </div>
 <div id="v-group" class="vw">
-<details class="cd guide" open><summary><span>ℹ Agrupación por foto</span><span>▾</span></summary><p><span style="color:#15803d;font-weight:800">🟢 Gratis:</span> foto, hasta 5 impactos, <b>extreme spread</b> y <b>POI</b> en cm, MOA y mil. <span style="color:#b91c1c;font-weight:800">🔴 Con licencia Premium:</span> más de 5 impactos, <b>mean radius</b> y corrección en clics. La foto no sale de tu móvil.</p></details>
+<details class="cd guide" open><summary><span>ℹ Agrupación por foto</span><span>▾</span></summary><p><span style="color:#15803d;font-weight:800">🟢 Gratis:</span> foto, hasta 5 impactos, <b>extreme spread</b> y <b>POI</b> en cm, MOA y mil. <span style="color:#b91c1c;font-weight:800">🔴 Con licencia Premium:</span> más de 5 impactos, <b>mean radius</b> y corrección en clics. Con <b>«Guardar en DOPE»</b> la agrupación alimenta el cuaderno DOPE de esta arma, con una foto miniatura reducida. La foto no sale de tu móvil.</p></details>
 <div class="cd"><h3>1 · Foto de la diana</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label class="bt o" style="text-align:center;padding:14px">📷 Hacer foto<input id="grp-cam" type="file" accept="image/*" capture="environment" style="display:none"></label><label class="bt" style="text-align:center;padding:14px">🖼️ Elegir de la galería<input id="grp-gal" type="file" accept="image/*" style="display:none"></label></div>
 <div class="g" style="margin-top:10px"><label>Distancia de tiro (m)<input id="grp-dist" type="number" inputmode="decimal" step="1" min="1" value="100"></label><label>Tamaño de la referencia (cm)<input id="grp-ref" type="number" inputmode="decimal" step="0.1" min="0.1" value="10"></label><label>Diámetro de bala (mm, opcional)<input id="grp-dia" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Ej.: 7,82"></label></div>
 <p class="lg">Referencia: marca dos puntos separados por una medida conocida (anillo, cuadrícula o diámetro de un impacto si pones ese tamaño en cm).</p></div>
@@ -406,12 +408,15 @@ textarea{font:16px/1.35 system-ui,sans-serif;width:100%;color:var(--tx);backgrou
 <div id="grp-wrap" class="grp-wrap" style="margin-top:10px"><img id="grp-img" alt="Foto de la diana para medir la agrupación"><div id="grp-points"></div></div>
 <p class="lg" id="grp-msg">Primero haz o elige una foto.</p>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" class="bt" id="grp-undo">↩ Deshacer último</button><button type="button" class="bt" id="grp-clear">Borrar marcas</button></div></div>
-<div class="cd"><h3>3 · Resultado</h3><div id="grp-res" class="grp-res">Marca el centro, calibra con dos puntos y toca cada impacto.</div></div>
+<div class="cd"><h3>3 · Resultado</h3><div id="grp-res" class="grp-res">Marca el centro, calibra con dos puntos y toca cada impacto.</div>
+<button type="button" class="bt o" id="grp-dope" style="width:100%;padding:16px;font-size:18px;margin-top:12px">📒 Guardar en DOPE</button>
+<button type="button" class="bt" id="grp-dope-view" style="display:none;width:100%;padding:16px;font-size:18px;margin-top:8px">👁 Ver registro en DOPE</button>
+<p class="lg dope-msg" id="grp-dope-msg" aria-live="polite"></p></div>
 <div class="cd"><h3>Conversor MOA ↔ miliradianes</h3><div class="g"><label>MOA<input id="conv-moa" type="number" inputmode="decimal" step="0.01" placeholder="Ej.: 1"></label><label>Miliradianes (mil)<input id="conv-mil" type="number" inputmode="decimal" step="0.001" placeholder="Ej.: 0,291"></label></div><p class="lg">1 mil = 3,438 MOA · 1 MOA = 0,291 mil.</p></div>
 </div>
 
 <div id="v-dope" class="vw">
-<details class="cd guide" open><summary><span>ℹ Cuaderno DOPE</span><span>▾</span></summary><p>Apunta lo que necesitaste de verdad en el campo, por arma: fecha, distancia, elevación y deriva reales, viento, temperatura, presión, munición, agrupación y notas. <span style="color:#15803d;font-weight:800">🟢 Gratis:</span> hasta 20 registros por arma. <span style="color:#b91c1c;font-weight:800">🔴 Con licencia Premium:</span> registros ilimitados, comparación con la predicción REX y exportación CSV/JSON. Los registros se guardan solo en este dispositivo, dentro del perfil del arma.</p></details>
+<details class="cd guide" open><summary><span>ℹ Cuaderno DOPE</span><span>▾</span></summary><p>Apunta lo que necesitaste de verdad en el campo, por arma: fecha, distancia, elevación y deriva reales, viento, temperatura, presión, munición, agrupación y notas. <span style="color:#15803d;font-weight:800">🟢 Gratis:</span> hasta 20 registros por arma. <span style="color:#b91c1c;font-weight:800">🔴 Con licencia Premium:</span> registros ilimitados, comparación con la predicción REX y exportación CSV/JSON. Desde <b>Agrupación</b>, «Guardar en DOPE» crea el registro con distancia, extreme spread, POI/corrección y foto miniatura (mean radius solo Premium); toca la foto en la tarjeta para verla grande. Los registros se guardan solo en este dispositivo, dentro del perfil del arma.</p></details>
 <div class="cd"><h3 id="dope-form-title">➕ Nuevo registro DOPE</h3>
 <div class="g">
 <label>Fecha<input id="dope-date" type="date"></label>
@@ -440,6 +445,7 @@ textarea{font:16px/1.35 system-ui,sans-serif;width:100%;color:var(--tx);backgrou
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><button type="button" class="bt" id="dope-exp-csv" style="padding:14px">Exportar CSV</button><button type="button" class="bt" id="dope-exp-json" style="padding:14px">Exportar JSON</button></div></div>
 <div id="dope-list"></div>
 </div>
+<div id="dope-photo-view" role="dialog" aria-modal="true" aria-label="Foto de la agrupación"><img id="dope-photo-img" alt="Foto de la diana guardada en DOPE"><button type="button" class="bt o" id="dope-photo-close">✕ Cerrar foto</button></div>
 <nav id="nv"><button data-t="card" class="on">Tarjeta</button><button data-t="data">Datos</button><button data-t="tab">Tabla</button><button data-t="targets">Dianas</button><button data-t="scope">Visor</button><button data-t="group">Agrupación</button><button data-t="dope">DOPE</button></nav>
 </section>
 
@@ -1954,7 +1960,7 @@ function dopeSave(){
  const pred=dopePrediction(r);
  r.predEl=pred?pred.el:null;r.predHz=pred?pred.hz:null;r.predPro=LIC.pro;
  let old=null,idx=-1;
- if(DOPE_EDIT){idx=list.findIndex(x=>x.id===DOPE_EDIT);if(idx<0){dopeMsg("Ese registro ya no existe.",false);return}old=list[idx];r.id=old.id;r.createdAt=old.createdAt||Date.now();list[idx]=r}
+ if(DOPE_EDIT){idx=list.findIndex(x=>x.id===DOPE_EDIT);if(idx<0){dopeMsg("Ese registro ya no existe.",false);return}old=list[idx];Object.assign(r,{source:old.source,photo:old.photo,poiDxCm:old.poiDxCm,poiDyCm:old.poiDyCm,poiDxMil:old.poiDxMil,poiDyMil:old.poiDyMil,refCm:old.refCm,diaMm:old.diaMm});r.id=old.id;r.createdAt=old.createdAt||Date.now();list[idx]=r}
  else{r.id=uid();r.createdAt=Date.now();list.push(r)}
  DOPE_PRED_TRIED.delete(P.id+":"+r.id);
  if(!save()){
@@ -2001,6 +2007,13 @@ function dopeCard(r){
   if(dopeVal(r.mrCm)!==null)parts.push(`mean radius ${dopeFmt(r.mrCm)} cm (${dopeFmt(r.mrCm*10/r.dist*3.43774677)} MOA / ${dopeFmt(r.mrCm*10/r.dist,3)} mil)`);
   grp=`<div class="dope-meta">🎯 Agrupación: ${parts.join(" · ")}</div>`;
  }
+ let poi="";
+ if(dopeVal(r.poiDxCm)!==null&&dopeVal(r.poiDyCm)!==null){
+  const hx=r.poiDxCm===0?"centrado":`${dopeFmt(Math.abs(r.poiDxCm))} cm a la ${r.poiDxCm>0?"derecha":"izquierda"}`,vy=r.poiDyCm===0?"a la altura del centro":`${dopeFmt(Math.abs(r.poiDyCm))} cm ${r.poiDyCm>0?"bajo":"alto"}`;
+  poi=`<div class="dope-meta">📍 POI: ${hx} y ${vy} respecto al punto de mira${r.source==="group-photo"?" · corrección de arriba calculada desde la foto":""}.</div>`;
+ }
+ const photoOk=typeof r.photo==="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(r.photo);
+ const photo=photoOk?`<button type="button" class="dope-photo" data-dope-photo="${esc(r.id)}" aria-label="Ver foto de la agrupación"><img src="${r.photo}" alt="Foto miniatura de la diana"><span>📷 Toca para ver la foto grande</span></button>`:"";
  let cmp;
  if(!LIC.pro)cmp='<div class="dope-cmp dope-lock">🔴 Comparación con la predicción REX: con licencia Premium.</div>';
  else if(dopeVal(r.predEl)!==null&&dopeVal(r.predHz)!==null){
@@ -2012,6 +2025,8 @@ function dopeCard(r){
  ${cond.length?`<div class="dope-meta">${cond.join(" · ")}</div>`:""}
  ${r.ammo?`<div class="dope-meta">🧰 Munición: ${esc(r.ammo)}</div>`:""}
  ${grp}
+ ${poi}
+ ${photo}
  ${r.notes?`<div class="dope-meta">📝 ${esc(r.notes)}</div>`:""}
  ${cmp}
  <div class="dope-actions"><button type="button" class="bt o" data-dope-edit="${esc(r.id)}">✏️ Editar</button><button type="button" class="bt dope-del" data-dope-del="${esc(r.id)}">🗑 Borrar</button></div></div>`;
@@ -2038,7 +2053,7 @@ function dopeExport(kind){
  if(!LIC.pro){goPremium("Exportar el cuaderno DOPE en CSV o JSON es una función Premium. Tus registros se quedan guardados en el arma; pulsa «Volver» para seguir en DOPE.");return}
  if(!P||!dopeList().length){dopeMsg("No hay registros DOPE para exportar en esta arma.",false);return}
  let changed=false;dopeList().forEach(r=>{if(dopeEnsurePred(r))changed=true});if(changed)save();
- const rows=dopeSorted().map(r=>({...r,
+ const rows=dopeSorted().map(r=>({...r,tieneFoto:r.photo?"sí":"no",
   elMoa:r.elMil*3.43774677,hzMoa:r.hzMil*3.43774677,
   predElMoa:dopeVal(r.predEl)===null?null:r.predEl*3.43774677,
   predHzMoa:dopeVal(r.predHz)===null?null:r.predHz*3.43774677,
@@ -2048,7 +2063,7 @@ function dopeExport(kind){
  if(kind==="json"){
   dopeDownload(base+".json",JSON.stringify({app:"REX",tipo:"cuaderno-dope",version:1,arma:P.name,municionPerfil:S?S.mu||"":"",exportado:new Date().toISOString(),registros:rows},null,2),"application/json");
  }else{
-  const cols=[["fecha","date"],["distancia_m","dist"],["unidad_apuntada","unit"],["elevacion_apuntada","elIn"],["deriva_apuntada","hzIn"],["elevacion_real_mil","elMil"],["deriva_real_mil","hzMil"],["elevacion_real_moa","elMoa"],["deriva_real_moa","hzMoa"],["clic_mil","clickMil"],["viento_ms","ws"],["viento_horas","wd"],["temperatura_c","te"],["presion_hpa","pr"],["humedad_pct","hu"],["municion","ammo"],["impactos","shots"],["extreme_spread_cm","esCm"],["mean_radius_cm","mrCm"],["prediccion_elevacion_mil","predEl"],["prediccion_deriva_mil","predHz"],["diferencia_elevacion_mil","diffElMil"],["diferencia_deriva_mil","diffHzMil"],["notas","notes"]];
+  const cols=[["fecha","date"],["distancia_m","dist"],["unidad_apuntada","unit"],["elevacion_apuntada","elIn"],["deriva_apuntada","hzIn"],["elevacion_real_mil","elMil"],["deriva_real_mil","hzMil"],["elevacion_real_moa","elMoa"],["deriva_real_moa","hzMoa"],["clic_mil","clickMil"],["viento_ms","ws"],["viento_horas","wd"],["temperatura_c","te"],["presion_hpa","pr"],["humedad_pct","hu"],["municion","ammo"],["impactos","shots"],["extreme_spread_cm","esCm"],["mean_radius_cm","mrCm"],["poi_dx_cm","poiDxCm"],["poi_dy_cm","poiDyCm"],["poi_dx_mil","poiDxMil"],["poi_dy_mil","poiDyMil"],["origen","source"],["tiene_foto","tieneFoto"],["prediccion_elevacion_mil","predEl"],["prediccion_deriva_mil","predHz"],["diferencia_elevacion_mil","diffElMil"],["diferencia_deriva_mil","diffHzMil"],["notas","notes"]];
   const cell=x=>{if(x===null||x===undefined)return"";const t=typeof x==="number"?String(x).replace(".",","):String(x);return /[";\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t};
   const csv="\ufeff"+cols.map(c=>c[0]).join(";")+"\n"+rows.map(r=>cols.map(c=>cell(r[c[1]])).join(";")).join("\n")+"\n";
   dopeDownload(base+".csv",csv,"text/csv;charset=utf-8");
@@ -2065,6 +2080,8 @@ if($("dope-exp-json"))$("dope-exp-json").onclick=()=>dopeExport("json");
  const el=$(id);if(el)el.addEventListener("input",()=>{clearTimeout(DOPE_PREVIEW_TIMER);DOPE_PREVIEW_TIMER=setTimeout(dopePreview,350)});
 });
 if($("dope-list"))$("dope-list").onclick=e=>{
+ const ph=e.target.closest("[data-dope-photo]");
+ if(ph){const r=dopeList().find(x=>x.id===ph.dataset.dopePhoto);if(r&&typeof r.photo==="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(r.photo)){$("dope-photo-img").src=r.photo;$("dope-photo-view").classList.add("on")}return}
  const ed=e.target.closest("[data-dope-edit]"),del=e.target.closest("[data-dope-del]");
  if(ed){dopeEdit(ed.dataset.dopeEdit);return}
  if(del){
@@ -2075,6 +2092,7 @@ if($("dope-list"))$("dope-list").onclick=e=>{
    renderDope();dopeMsg("🗑 Registro DOPE borrado.",true)}
  }
 };
+if($("dope-photo-close"))$("dope-photo-close").onclick=()=>{$("dope-photo-view").classList.remove("on");$("dope-photo-img").removeAttribute("src")};
 window.REX_DOPE={freeMax:DOPE_FREE_MAX,toMil:dopeToMil,prediction:dopePrediction,validate:dopeValidate,sorted:dopeSorted};
 
 loadLic();
@@ -2093,7 +2111,7 @@ function grpCalc(hits,aim,cal,refCm,distM){
  const dx=aim?(poi.x-aim.x)*cmPx:null,dy=aim?(poi.y-aim.y)*cmPx:null;
  return{poi,es:ang(es*cmPx),mr:ang(mr*cmPx),dx,dy,dxMil:dx===null?null:dx*10/distM,dyMil:dy===null?null:dy*10/distM};
 }
-window.REX_GROUP={calc:grpCalc,moaToMil:x=>x/3.43774677,milToMoa:x=>x*3.43774677};
+window.REX_GROUP={calc:grpCalc,dopeFields:grpDopeFields,moaToMil:x=>x/3.43774677,milToMoa:x=>x*3.43774677};
 function grpRender(){
  const img=$("grp-img"),box=$("grp-points");if(!img||!box)return;
  const pt=(p,cls,txt)=>p?`<span class="grp-pt ${cls}" style="left:${p.x/img.naturalWidth*100}%;top:${p.y/img.naturalHeight*100}%">${txt}</span>`:"";
@@ -2114,6 +2132,61 @@ function grpRender(){
   else h+=`<p style="color:#b91c1c"><b>🔴 Corrección en clics:</b> con licencia Premium (gratis con .22 LR, .222 Remington y .243 Winchester).</p>`}
  res.innerHTML=h;
 }
+function grpDopeFields(r,dist,shots,pro){
+ // POI a la derecha (dx>0) pide corrección a la izquierda (deriva negativa);
+ // POI bajo (dy>0, la y de la foto crece hacia abajo) pide subir elevación.
+ return{dist,unit:"mil",elIn:r.dyMil,hzIn:-r.dxMil,elMil:r.dyMil,hzMil:-r.dxMil,
+  shots,esCm:r.es.cm,mrCm:pro?r.mr.cm:null,
+  poiDxCm:r.dx,poiDyCm:r.dy,poiDxMil:r.dxMil,poiDyMil:r.dyMil,source:"group-photo"};
+}
+function grpThumb(r){
+ try{
+  const img=$("grp-img");if(!img||!img.naturalWidth)return "";
+  for(const [maxDim,q] of [[480,.72],[380,.62],[300,.55],[240,.5]]){
+   const sc=Math.min(1,maxDim/Math.max(img.naturalWidth,img.naturalHeight));
+   const cv=document.createElement("canvas");cv.width=Math.max(1,Math.round(img.naturalWidth*sc));cv.height=Math.max(1,Math.round(img.naturalHeight*sc));
+   const cx=cv.getContext("2d");cx.drawImage(img,0,0,cv.width,cv.height);
+   const dot=(pt,color,txt,rad)=>{if(!pt)return;const x=pt.x*sc,y=pt.y*sc;cx.beginPath();cx.arc(x,y,rad,0,7);cx.fillStyle=color;cx.fill();cx.lineWidth=2;cx.strokeStyle="#fff";cx.stroke();if(txt){cx.fillStyle="#fff";cx.font="bold "+Math.max(9,rad)+"px system-ui";cx.textAlign="center";cx.textBaseline="middle";cx.fillText(txt,x,y)}};
+   dot(GRP.aim,"#2563eb","◎",9);GRP.cal.forEach((pt,i)=>dot(pt,"#f59e0b",String(i+1),9));
+   GRP.hits.forEach((pt,i)=>dot(pt,"#dc2626",String(i+1),9));dot(r?r.poi:null,"#16a34a","",11);
+   const url=cv.toDataURL("image/jpeg",q);
+   if(url.length<=90000)return url;
+  }
+ }catch(e){}
+ return "";
+}
+function grpDopeMsg(t,ok){const m=$("grp-dope-msg");if(m){m.textContent=t||"";m.style.color=ok?"#15803d":"#b91c1c"}}
+let GRP_SAVED_KEY="";
+function grpSaveDope(){
+ if(!P||!S){grpDopeMsg("Abre primero un arma.",false);return}
+ const dist=grpNum("grp-dist"),ref=grpNum("grp-ref"),dia=grpNum("grp-dia");
+ const r=grpCalc(GRP.hits,GRP.aim,GRP.cal,ref,dist);
+ if(!GRP.url||!r||!GRP.aim){grpDopeMsg("Para guardar en DOPE: haz la foto, marca el centro, calibra con dos puntos y toca los impactos.",false);return}
+ if(GRP.hits.length<2){grpDopeMsg("Marca al menos 2 impactos para que la agrupación tenga sentido en DOPE.",false);return}
+ if(!LIC.pro&&GRP.hits.length>5){goPremium("En gratuito la agrupación por foto guarda hasta 5 impactos en DOPE. Con licencia Premium marcas más impactos y guardas también mean radius; pulsa «Volver» para seguir en Agrupación.");return}
+ const key=JSON.stringify([P.id,dist,ref,dia,GRP.aim,GRP.cal,GRP.hits]);
+ if(key===GRP_SAVED_KEY){grpDopeMsg("✅ Esta agrupación ya está guardada en DOPE. Si cambias marcas o distancia, podrás guardar otra.",true);return}
+ const list=dopeList();
+ if(!LIC.pro&&list.length>=DOPE_FREE_MAX){goPremium(`En gratuito el cuaderno DOPE guarda hasta ${DOPE_FREE_MAX} registros por arma y ya tienes ${list.length}. Tus registros se quedan guardados; con licencia Premium son ilimitados. Pulsa «Volver» para seguir en Agrupación.`);return}
+ const num=x=>{const n=parseFloat(String(x??"").replace(",","."));return isNaN(n)?null:n};
+ const rec=Object.assign(grpDopeFields(r,dist,GRP.hits.length,LIC.pro),{
+  id:uid(),createdAt:Date.now(),date:dopeToday(),clickMil:parseFloat(S.ck)||null,
+  ws:num(S.ws),wd:num(S.wd),te:num(S.te),pr:num(S.pr),hu:num(S.hu),ammo:S.mu||"",
+  refCm:ref,diaMm:dia>0?dia:null,photo:grpThumb(r),
+  notes:"Agrupación medida por foto en REX. Elevación/deriva = corrección sugerida para llevar el POI al punto de mira."});
+ const pred=dopePrediction(rec);rec.predEl=pred?pred.el:null;rec.predHz=pred?pred.hz:null;rec.predPro=LIC.pro;
+ list.push(rec);
+ let sinFoto=false;
+ if(!save()){
+  if(rec.photo){delete rec.photo;sinFoto=true}
+  if(!save()){list.pop();grpDopeMsg("No queda espacio suficiente en el dispositivo para guardar en DOPE.",false);return}
+ }
+ GRP_SAVED_KEY=key;
+ const view=$("grp-dope-view");if(view)view.style.display="block";
+ grpDopeMsg(sinFoto?"✅ Guardado en DOPE, pero sin foto: no quedaba espacio para la miniatura.":"✅ Guardado en DOPE con foto miniatura. Toca «Ver registro en DOPE» para verlo.",true);
+}
+if($("grp-dope"))$("grp-dope").onclick=grpSaveDope;
+if($("grp-dope-view"))$("grp-dope-view").onclick=()=>tab("dope");
 function grpPhoto(file){if(!file)return;if(GRP.url)URL.revokeObjectURL(GRP.url);GRP.url=URL.createObjectURL(file);GRP.aim=null;GRP.cal=[];GRP.hits=[];const img=$("grp-img");img.onload=grpRender;img.src=GRP.url}
 ["grp-cam","grp-gal"].forEach(id=>{const el=$(id);if(el)el.onchange=e=>grpPhoto(e.target.files[0])});
 document.querySelectorAll("[data-grp-mode]").forEach(b=>b.onclick=()=>{GRP.mode=b.dataset.grpMode;document.querySelectorAll("[data-grp-mode]").forEach(x=>x.classList.toggle("on",x===b))});
