@@ -212,7 +212,14 @@ input[type="file"]{height:auto;padding:6px 8px}
 #bl-card{border:2px solid #14532d}
 #bl-msg{font-size:14px;line-height:1.5}
 .pm-txt{font-size:15px;line-height:1.5;margin:0 0 10px}
-.grp-wrap{position:relative;line-height:0;background:#111;border-radius:12px;overflow:hidden;touch-action:manipulation}.grp-wrap img{width:100%;display:block}.grp-pt{position:absolute;width:22px;height:22px;margin:-11px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #0008;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff;line-height:1}.grp-aim{background:#2563eb}.grp-cal{background:#f59e0b}.grp-hit{background:#dc2626}.grp-poi{background:#16a34a;width:28px;height:28px;margin:-14px}.grp-modes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.grp-modes button.on{outline:4px solid #16a34a}.grp-res{font-size:17px;line-height:1.55}.grp-res b{font-size:20px}</style>
+.grp-wrap{position:relative;line-height:0;background:#111;border-radius:12px;overflow:hidden;touch-action:manipulation}.grp-wrap img{width:100%;display:block}.grp-pt{position:absolute;width:22px;height:22px;margin:-11px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #0008;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff;line-height:1}.grp-aim{background:#2563eb}.grp-cal{background:#f59e0b}.grp-hit{background:#dc2626}.grp-poi{background:#16a34a;width:28px;height:28px;margin:-14px}.grp-modes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.grp-modes button.on{outline:4px solid #16a34a}.grp-res{font-size:17px;line-height:1.55}.grp-res b{font-size:20px}
+textarea{font:16px/1.35 system-ui,sans-serif;width:100%;color:var(--tx);background:#fff9f2;border:1px solid #c9966a;border-radius:6px;padding:8px;resize:vertical}
+#nv button{font-size:12.5px}
+.dope-sort{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dope-sort button{padding:14px}.dope-sort button.on{outline:4px solid #16a34a}
+.dope-card{border-left:8px solid var(--bk)}.dope-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.dope-dist{font-size:26px;font-weight:900}.dope-date{font-weight:700;color:#6b4423}
+.dope-main{font-size:18px;line-height:1.55;margin:6px 0}.dope-main b{font-size:20px}.dope-meta{line-height:1.55;color:#4a3320}.dope-cmp{background:#fff9f2;border:1.5px solid #16a34a;border-radius:8px;padding:9px;margin-top:9px;line-height:1.5}.dope-lock{color:#b91c1c;font-weight:700}
+.dope-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.dope-actions button{padding:14px}.dope-del{background:#b91c1c!important;color:#fff!important}
+.dope-big{width:100%;padding:16px;font-size:18px}.dope-msg{font-weight:700;margin:8px 0 0}</style>
 </head>
 <body>
 <section id="sp" class="screen on">
@@ -228,7 +235,7 @@ input[type="file"]{height:auto;padding:6px 8px}
 <div id="pl"></div>
 <div class="cd ad"><label>Nueva arma<input id="nn" placeholder="Ej.: 6,5 Creedmoor"></label><button type="button" class="bt" id="ad">Añadir</button></div>
 <div class="cd" id="hm-msg" style="display:none;background:#fff1f2;border:1.5px solid #b91c1c;color:#7f1d1d;font-size:14px;font-weight:600"></div>
-<div class="cd" id="lc"><b>Licencia</b><p class="lg" id="ls" style="margin:6px 0"></p><div style="display:flex;gap:8px"><input id="lk" placeholder="Pega aquí tu clave" autocomplete="off"><button class="bt" id="la">Activar</button></div><button class="bt o" id="lb" style="display:none;width:100%;margin-top:8px">Comprar Premium</button><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button type="button" class="bt" id="exp-p" style="flex:1">Exportar perfiles 🔒</button><label class="bt" style="flex:1;text-align:center">Importar perfiles 🔒<input id="imp-p" type="file" accept="application/json,.json" style="display:none"></label><button type="button" class="bt" id="print-card" style="flex:1">Tarjeta imprimible 🔒</button></div><p class="lg" id="exp-msg" style="margin:6px 0 0"></p><p class="lg" style="margin:8px 0 0"><b>Prueba Premium gratuita de 15 días</b> desde el primer uso, con todo desbloqueado. Al caducar, vuelta a la versión gratuita capada salvo licencia.<br><b>Gratis para empezar:</b> 1 arma, cálculo básico (caída, viento, temperatura, presión y humedad), tabla mil/MOA hasta 600 m, BC simple y visor con retículas y dianas básicas y biblioteca de balas en .22 LR, .222 Remington y .243 Winchester, y agrupación por foto hasta 5 impactos (extreme spread y POI).<br><b>Premium · 6 € una sola vez, de por vida, sin suscripciones:</b> armas ilimitadas, alcances hasta 3.500 m, BC por tramos, Coriolis y azimut, deriva por giro (spin drift), calibración con fuego real, tabla completa con clics, energía, Mach y zona transónica, las 41 retículas, dianas propias, biblioteca completa de balas, exportar/importar perfiles, tarjeta imprimible y agrupación avanzada por foto (más de 5 impactos, mean radius y corrección en clics).</p></div>
+<div class="cd" id="lc"><b>Licencia</b><p class="lg" id="ls" style="margin:6px 0"></p><div style="display:flex;gap:8px"><input id="lk" placeholder="Pega aquí tu clave" autocomplete="off"><button class="bt" id="la">Activar</button></div><button class="bt o" id="lb" style="display:none;width:100%;margin-top:8px">Comprar Premium</button><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button type="button" class="bt" id="exp-p" style="flex:1">Exportar perfiles 🔒</button><label class="bt" style="flex:1;text-align:center">Importar perfiles 🔒<input id="imp-p" type="file" accept="application/json,.json" style="display:none"></label><button type="button" class="bt" id="print-card" style="flex:1">Tarjeta imprimible 🔒</button></div><p class="lg" id="exp-msg" style="margin:6px 0 0"></p><p class="lg" style="margin:8px 0 0"><b>Prueba Premium gratuita de 15 días</b> desde el primer uso, con todo desbloqueado. Al caducar, vuelta a la versión gratuita capada salvo licencia.<br><b>Gratis para empezar:</b> 1 arma, cálculo básico (caída, viento, temperatura, presión y humedad), tabla mil/MOA hasta 600 m, BC simple y visor con retículas y dianas básicas y biblioteca de balas en .22 LR, .222 Remington y .243 Winchester, agrupación por foto hasta 5 impactos (extreme spread y POI) y cuaderno DOPE hasta 20 registros por arma.<br><b>Premium · 6 € una sola vez, de por vida, sin suscripciones:</b> armas ilimitadas, alcances hasta 3.500 m, BC por tramos, Coriolis y azimut, deriva por giro (spin drift), calibración con fuego real, tabla completa con clics, energía, Mach y zona transónica, las 41 retículas, dianas propias, biblioteca completa de balas, exportar/importar perfiles, tarjeta imprimible, agrupación avanzada por foto (más de 5 impactos, mean radius y corrección en clics) y cuaderno DOPE ilimitado con comparación con la predicción REX y exportación CSV/JSON.</p></div>
 </section>
 
 <section id="ap" class="screen app">
@@ -402,7 +409,38 @@ input[type="file"]{height:auto;padding:6px 8px}
 <div class="cd"><h3>3 · Resultado</h3><div id="grp-res" class="grp-res">Marca el centro, calibra con dos puntos y toca cada impacto.</div></div>
 <div class="cd"><h3>Conversor MOA ↔ miliradianes</h3><div class="g"><label>MOA<input id="conv-moa" type="number" inputmode="decimal" step="0.01" placeholder="Ej.: 1"></label><label>Miliradianes (mil)<input id="conv-mil" type="number" inputmode="decimal" step="0.001" placeholder="Ej.: 0,291"></label></div><p class="lg">1 mil = 3,438 MOA · 1 MOA = 0,291 mil.</p></div>
 </div>
-<nav id="nv"><button data-t="card" class="on">Tarjeta</button><button data-t="data">Datos</button><button data-t="tab">Tabla</button><button data-t="targets">Dianas</button><button data-t="scope">Visor</button><button data-t="group">Agrupación</button></nav>
+
+<div id="v-dope" class="vw">
+<details class="cd guide" open><summary><span>ℹ Cuaderno DOPE</span><span>▾</span></summary><p>Apunta lo que necesitaste de verdad en el campo, por arma: fecha, distancia, elevación y deriva reales, viento, temperatura, presión, munición, agrupación y notas. <span style="color:#15803d;font-weight:800">🟢 Gratis:</span> hasta 20 registros por arma. <span style="color:#b91c1c;font-weight:800">🔴 Con licencia Premium:</span> registros ilimitados, comparación con la predicción REX y exportación CSV/JSON. Los registros se guardan solo en este dispositivo, dentro del perfil del arma.</p></details>
+<div class="cd"><h3 id="dope-form-title">➕ Nuevo registro DOPE</h3>
+<div class="g">
+<label>Fecha<input id="dope-date" type="date"></label>
+<label>Distancia (m)<input id="dope-dist" type="number" inputmode="decimal" step="1" min="1" placeholder="Ej.: 600"></label>
+<label style="grid-column:1/-1">Corrección real en…<select id="dope-unit"><option value="mil">Miliradianes (mil)</option><option value="moa">MOA</option><option value="clicks">Clics del visor</option></select></label>
+<label>Elevación real (+ subir / − bajar)<input id="dope-el" type="number" inputmode="decimal" step="0.01" placeholder="Ej.: 3,90"></label>
+<label>Deriva real (+ derecha / − izquierda)<input id="dope-hz" type="number" inputmode="decimal" step="0.01" placeholder="Ej.: -0,40"></label>
+<label>Viento (m/s)<input id="dope-ws" type="number" inputmode="decimal" step="0.1" min="0"></label>
+<label>Dirección viento (horas)<input id="dope-wd" type="number" inputmode="decimal" step="0.5" min="0" max="12"></label>
+<label>Temperatura (°C)<input id="dope-te" type="number" inputmode="decimal" step="0.5"></label>
+<label>Presión (hPa)<input id="dope-pr" type="number" inputmode="decimal" step="1"></label>
+<label>Humedad (%)<input id="dope-hu" type="number" inputmode="decimal" step="1" min="0" max="100"></label>
+<label style="grid-column:1/-1">Munición<input id="dope-ammo" type="text" placeholder="Ej.: Lapua Scenar 175 gr, lote…"></label>
+<label>Impactos de la agrupación (opcional)<input id="dope-shots" type="number" inputmode="numeric" step="1" min="1" placeholder="Ej.: 5"></label>
+<label>Extreme spread (cm, opcional)<input id="dope-es" type="number" inputmode="decimal" step="0.1" min="0"></label>
+<label>Mean radius (cm, opcional)<input id="dope-mr" type="number" inputmode="decimal" step="0.1" min="0"></label>
+<label style="grid-column:1/-1">Notas<textarea id="dope-notes" rows="3" placeholder="Posición, miraje, luz, cómo se comportó…"></textarea></label>
+</div>
+<p class="lg" id="dope-preview" style="margin:10px 0"></p>
+<button type="button" class="bt" id="dope-current" style="width:100%;padding:14px;margin-bottom:8px">🌦 Usar condiciones actuales de la Tarjeta</button>
+<button type="button" class="bt o dope-big" id="dope-save">💾 Guardar registro DOPE</button>
+<button type="button" class="bt" id="dope-cancel" style="display:none;width:100%;padding:14px;margin-top:8px">Cancelar edición</button>
+<p class="lg dope-msg" id="dope-msg"></p></div>
+<div class="cd"><h3>📒 Registros de esta arma</h3><p class="lg" id="dope-count" style="margin:0 0 10px"></p>
+<div class="dope-sort"><button type="button" class="bt o on" data-dope-sort="dist">Ordenar por distancia</button><button type="button" class="bt o" data-dope-sort="date">Ordenar por fecha</button></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><button type="button" class="bt" id="dope-exp-csv" style="padding:14px">Exportar CSV</button><button type="button" class="bt" id="dope-exp-json" style="padding:14px">Exportar JSON</button></div></div>
+<div id="dope-list"></div>
+</div>
+<nav id="nv"><button data-t="card" class="on">Tarjeta</button><button data-t="data">Datos</button><button data-t="tab">Tabla</button><button data-t="targets">Dianas</button><button data-t="scope">Visor</button><button data-t="group">Agrupación</button><button data-t="dope">DOPE</button></nav>
 </section>
 
 <div id="rm" class="md-ov" role="dialog" aria-modal="true" aria-labelledby="rm-t">
@@ -734,7 +772,7 @@ function navWrite(replace){const st={rex:1,...NAV,scroll:window.scrollY||0};try{
 function navPush(patch,replace){if(NAV_APPLY)return;try{history.replaceState({rex:1,...NAV,scroll:window.scrollY||0},"",navHash())}catch(e){}NAV={...NAV,...patch,idx:replace?NAV.idx:NAV.idx+1};navWrite(!!replace)}
 function applyNav(st){if(!st)return;NAV_APPLY=true;NAV={screen:st.screen||"sp",tab:st.tab||NAV.tab||"card",modal:st.modal||null,idx:st.idx||0};document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===NAV.screen));if(NAV.screen==="ap"&&typeof tab==="function")tab(NAV.tab,{fromPop:true});["rm","pm"].forEach(id=>{const el=$(id);if(el)el.classList.toggle("on",NAV.modal===id)});if(NAV.screen==="hm"&&typeof home==="function")home();NAV_APPLY=false;window.scrollTo(0,st.scroll||0)}
 addEventListener("popstate",e=>{if(e.state&&e.state.rex)applyNav(e.state)});
-addEventListener("hashchange",()=>{if(!NAV_HASH)return;const m=location.hash.match(/^#rex-(sp|hm|ap)(?:-(card|data|tab|targets|scope|group))?(?:-(rm|pm))?$/);if(m)applyNav({screen:m[1],tab:m[2]||NAV.tab,modal:m[3]||null,idx:Math.max(0,NAV.idx-1),scroll:0})});
+addEventListener("hashchange",()=>{if(!NAV_HASH)return;const m=location.hash.match(/^#rex-(sp|hm|ap)(?:-(card|data|tab|targets|scope|group|dope))?(?:-(rm|pm))?$/);if(m)applyNav({screen:m[1],tab:m[2]||NAV.tab,modal:m[3]||null,idx:Math.max(0,NAV.idx-1),scroll:0})});
 try{history.replaceState({rex:1,...NAV,scroll:0},"",navHash())}catch(e){NAV_HASH=true}
 function go(id,opts={}){const changed=NAV.screen!==id;document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));if(changed&&!opts.fromPop)navPush({screen:id,modal:null},opts.replace);else NAV.screen=id}
 function openModal(id){const el=$(id);if(!el||el.classList.contains("on"))return;el.classList.add("on");navPush({modal:id})}
@@ -825,9 +863,9 @@ S=Object.assign(dflt(),P.data);P.data=S;SC={d:null,el:0,hz:0,z:null,vx:0,vy:0,sc
 const dm=$("dt-msg");if(dm){dm.style.display="none";dm.textContent=""}
 const dlb=$("dl");if(dlb){delete dlb.dataset.c;dlb.textContent="Eliminar arma";b_reset(dlb)}
 const rb=$("rq-box");if(rb)rb.style.display="none";
-$("pn").value=P.name;$("tn").textContent=P.name;renderRifleImg();setRifleStatus(P.imgMsg||"");sync(null);tab("card");go("ap");say("");render();window.scrollTo(0,0);if(!skipModal){openRangeModal();if((!P.img||P.imgVer!==6)&&!P.imgManual&&P.imgSkip!==P.name&&(P.imgQuery!==P.name||P.imgVer!==6))updateRiflePhotoFor(P,P.name,true)}}
+$("pn").value=P.name;$("tn").textContent=P.name;renderRifleImg();setRifleStatus(P.imgMsg||"");sync(null);tab("card");go("ap");say("");render();dopeResetForm(false);renderDope();window.scrollTo(0,0);if(!skipModal){openRangeModal();if((!P.img||P.imgVer!==6)&&!P.imgManual&&P.imgSkip!==P.name&&(P.imgQuery!==P.name||P.imgVer!==6))updateRiflePhotoFor(P,P.name,true)}}
 function b_reset(dlb){dlb.textContent="Eliminar arma";dlb.style.background="";dlb.style.color=""}
-function tab(t,opts={}){const changed=NAV.tab!==t;["card","data","tab","targets","scope","group"].forEach(x=>$("v-"+x).classList.toggle("on",x===t));document.querySelectorAll("#nv button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));if(t==="targets")renderTargets();if(!opts.fromPop&&$("ap").classList.contains("on")&&changed)navPush({tab:t,modal:null});else NAV.tab=t;if(!opts.fromPop)window.scrollTo(0,0)}
+function tab(t,opts={}){const changed=NAV.tab!==t;["card","data","tab","targets","scope","group","dope"].forEach(x=>$("v-"+x).classList.toggle("on",x===t));document.querySelectorAll("#nv button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));if(t==="targets")renderTargets();if(t==="dope")renderDope();if(!opts.fromPop&&$("ap").classList.contains("on")&&changed)navPush({tab:t,modal:null});else NAV.tab=t;if(!opts.fromPop)window.scrollTo(0,0)}
 function summary(){
 let ck=S.ck;for(const [,fs] of F)for(const f of fs)if(f[0]==="ck"){const o=f[3].find(o=>String(o[1])===S.ck);if(o)ck=o[0]}
 const q=(x,u)=>x!==""&&x!=null?esc(x)+u:"—";
@@ -1697,7 +1735,7 @@ document.addEventListener("click",e=>{if(e.target.closest(".eb"))tab("data")});
 const PUB={"kty":"EC","x":"XRj-Yij2uZb65r-9QWOvZH5G3KiM99XYCSvwcpH7PiA","y":"SxhYHgV4fTHFA-IX3oZMY1D83m571RymvrCe9PJl5EE","crv":"P-256"};
 const b64u=x=>Uint8Array.from(atob(x.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
 async function chkLic(key){try{const [p,g]=String(key).trim().split(".");const k=await crypto.subtle.importKey("jwk",PUB,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(g),b64u(p)))return null;return JSON.parse(new TextDecoder().decode(b64u(p)))}catch(e){return null}}
-function lockUI(){renderBulletLib();const mx=maxRangeM();[["exp-p","Exportar perfiles"],["print-card","Tarjeta imprimible"]].forEach(([id,txt])=>{const e=$(id);if(e)e.textContent=LIC.pro?txt:txt+" 🔒"});document.querySelectorAll('select[data-k="rt"],#sc-rt').forEach(sel=>{const val=sel.value||(S&&S.rt)||"mildot";const opt=r=>{const lk=!LIC.pro&&!FREE_RETICLES.includes(r[0]);return `<option value="${r[0]}" style="color:${lk?"#b91c1c":"#15803d"};font-weight:700">${esc(r[1])}${lk?" · Con licencia Premium":" · Gratis"}</option>`};const fr=RETICLES.filter(r=>LIC.pro||FREE_RETICLES.includes(r[0])),pr=RETICLES.filter(r=>!LIC.pro&&!FREE_RETICLES.includes(r[0]));sel.innerHTML=LIC.pro?RETICLES.map(opt).join(""):`<optgroup label="🟢 Gratis — elegibles">${fr.map(opt).join("")}</optgroup><optgroup label="🔴 Con licencia Premium">${pr.map(opt).join("")}</optgroup>`;sel.value=FREE_RETICLES.includes(val)||LIC.pro?val:"mildot"});document.querySelectorAll('select[data-k="rt"],#sc-rt,#sc-tg').forEach(e=>e.disabled=false);document.querySelectorAll("[data-k]").forEach(e=>{const k=e.dataset.k,lk=!LIC.pro&&LOCK.includes(k),l=e.closest("label");e.disabled=lk;e.setAttribute("aria-disabled",lk?"true":"false");if(["r0","r1","rs"].includes(k)){e.min=k==="rs"?"5":"1";e.max=String(mx)}if(l){l.style.opacity=lk?".55":"";l.title=lk?"🔒 Función Premium (6 €, pago único de por vida). En gratuito no se puede editar ni influye en el cálculo.":(["ca","le","tw","td"].includes(k)&&!LIC.pro?"Editable en gratuito. La corrección por giro (spin drift) es Premium y no se aplica en gratuito.":(["r0","r1"].includes(k)&&!LIC.pro?"En gratuito el alcance máximo es 600 m. Premium llega a 3.500 m.":""))}});const calLk=!LIC.pro;["tD","tM","tB","tg-name","tg-w","tg-h","tg-file","tg-add","imp-p"].forEach(id=>{const el=$(id);if(el){el.disabled=calLk;el.setAttribute("aria-disabled",calLk?"true":"false");const lb=el.closest("label");if(lb){lb.style.opacity=calLk?".55":"";lb.title=calLk?"🔒 Función Premium (6 €, pago único de por vida)":""}}});if($("tB"))$("tB").style.opacity=calLk?".55":"";if($("tg-add"))$("tg-add").style.opacity=calLk?".55":"";if($("cal-lock"))$("cal-lock").style.display=calLk?"block":"none";["rm0","rm1","rms","rq-in"].forEach(id=>{const el=$(id);if(el){el.min=id==="rms"||id==="rq-in"?"5":"1";el.max=String(mx);el.title=!LIC.pro?"En gratuito el alcance máximo es 600 m. Premium llega a 3.500 m.":""}})}
+function lockUI(){renderBulletLib();if($("v-dope")&&$("v-dope").classList.contains("on")&&typeof renderDope==="function")renderDope();const mx=maxRangeM();[["exp-p","Exportar perfiles"],["print-card","Tarjeta imprimible"]].forEach(([id,txt])=>{const e=$(id);if(e)e.textContent=LIC.pro?txt:txt+" 🔒"});document.querySelectorAll('select[data-k="rt"],#sc-rt').forEach(sel=>{const val=sel.value||(S&&S.rt)||"mildot";const opt=r=>{const lk=!LIC.pro&&!FREE_RETICLES.includes(r[0]);return `<option value="${r[0]}" style="color:${lk?"#b91c1c":"#15803d"};font-weight:700">${esc(r[1])}${lk?" · Con licencia Premium":" · Gratis"}</option>`};const fr=RETICLES.filter(r=>LIC.pro||FREE_RETICLES.includes(r[0])),pr=RETICLES.filter(r=>!LIC.pro&&!FREE_RETICLES.includes(r[0]));sel.innerHTML=LIC.pro?RETICLES.map(opt).join(""):`<optgroup label="🟢 Gratis — elegibles">${fr.map(opt).join("")}</optgroup><optgroup label="🔴 Con licencia Premium">${pr.map(opt).join("")}</optgroup>`;sel.value=FREE_RETICLES.includes(val)||LIC.pro?val:"mildot"});document.querySelectorAll('select[data-k="rt"],#sc-rt,#sc-tg').forEach(e=>e.disabled=false);document.querySelectorAll("[data-k]").forEach(e=>{const k=e.dataset.k,lk=!LIC.pro&&LOCK.includes(k),l=e.closest("label");e.disabled=lk;e.setAttribute("aria-disabled",lk?"true":"false");if(["r0","r1","rs"].includes(k)){e.min=k==="rs"?"5":"1";e.max=String(mx)}if(l){l.style.opacity=lk?".55":"";l.title=lk?"🔒 Función Premium (6 €, pago único de por vida). En gratuito no se puede editar ni influye en el cálculo.":(["ca","le","tw","td"].includes(k)&&!LIC.pro?"Editable en gratuito. La corrección por giro (spin drift) es Premium y no se aplica en gratuito.":(["r0","r1"].includes(k)&&!LIC.pro?"En gratuito el alcance máximo es 600 m. Premium llega a 3.500 m.":""))}});const calLk=!LIC.pro;["tD","tM","tB","tg-name","tg-w","tg-h","tg-file","tg-add","imp-p"].forEach(id=>{const el=$(id);if(el){el.disabled=calLk;el.setAttribute("aria-disabled",calLk?"true":"false");const lb=el.closest("label");if(lb){lb.style.opacity=calLk?".55":"";lb.title=calLk?"🔒 Función Premium (6 €, pago único de por vida)":""}}});if($("tB"))$("tB").style.opacity=calLk?".55":"";if($("tg-add"))$("tg-add").style.opacity=calLk?".55":"";if($("cal-lock"))$("cal-lock").style.display=calLk?"block":"none";["rm0","rm1","rms","rq-in"].forEach(id=>{const el=$(id);if(el){el.min=id==="rms"||id==="rq-in"?"5":"1";el.max=String(mx);el.title=!LIC.pro?"En gratuito el alcance máximo es 600 m. Premium llega a 3.500 m.":""}})}
 const canPay=()=>COBRO_ACTIVO&&!!BUY;
 function licUI(){
 const e=LIC.exp?LIC.exp.split("-").reverse().join("/"):"",pr=PRECIO_PREMIUM?`${PRECIO_PREMIUM}, `:"";
@@ -1743,7 +1781,7 @@ document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if($("pm").cl
 const expMsg=m=>{const e=$("exp-msg");if(e)e.textContent=m};
 const needPro=()=>{if(LIC.pro)return false;expMsg("Función Premium: 6 €, pago único de por vida, sin suscripciones.");return true};
 if($("exp-p"))$("exp-p").onclick=()=>{if(needPro())return;const blob=new Blob([JSON.stringify({app:"REX",version:1,profiles:DB.profiles},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="rex-perfiles.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);expMsg("Perfiles exportados en rex-perfiles.json.")};
-if($("imp-p"))$("imp-p").onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f||needPro())return;try{const j=JSON.parse(await f.text());const list=Array.isArray(j)?j:j.profiles;if(!Array.isArray(list)||!list.length)throw 0;let n=0;for(const pr of list){if(pr&&pr.data&&typeof pr.data==="object"){DB.profiles.push({id:uid(),name:String(pr.name||"Arma importada"),data:Object.assign(dflt(),pr.data)});n++}}if(!n)throw 0;save();home();expMsg("Importados "+n+" perfiles.")}catch(err){expMsg("No se pudo importar: archivo no válido.")}};
+if($("imp-p"))$("imp-p").onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f||needPro())return;try{const j=JSON.parse(await f.text());const list=Array.isArray(j)?j:j.profiles;if(!Array.isArray(list)||!list.length)throw 0;let n=0;for(const pr of list){if(pr&&pr.data&&typeof pr.data==="object"){DB.profiles.push({id:uid(),name:String(pr.name||"Arma importada"),data:Object.assign(dflt(),pr.data),dope:Array.isArray(pr.dope)?pr.dope:[]});n++}}if(!n)throw 0;save();home();expMsg("Importados "+n+" perfiles.")}catch(err){expMsg("No se pudo importar: archivo no válido.")}};
 if($("print-card"))$("print-card").onclick=()=>{if(needPro())return;if(!P||!ROWS.length){expMsg("Abre primero un arma y genera su tabla para imprimir la tarjeta.");return}const ck=parseFloat(S.ck)||.1,sg=(x,d,a,b)=>(x>=0?a:b)+" "+Math.abs(x).toFixed(d);const rows=ROWS.map(r=>`<tr><td>${r.s}</td><td>${sg(r.el,2,"▲","▼")}</td><td>${sg(r.el/ck,0,"▲","▼")}</td><td>${sg(r.hz,2,"D","I")}</td><td>${sg(r.hz/ck,0,"D","I")}</td><td>${r.v.toFixed(0)}</td><td>${r.E.toFixed(0)}</td></tr>`).join("");const w=window.open("","_blank");if(!w){expMsg("El navegador bloqueó la ventana de impresión.");return}w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Tarjeta de tiro REX</title><style>body{font-family:system-ui,sans-serif;margin:24px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:5px 8px;text-align:right}th{background:#eee}</style></head><body><h1>Tarjeta de tiro REX — ${esc(P.name)}</h1><p>${esc(S.mu||"")} · Zero ${esc(S.zd)} m · Viento ${esc(S.ws)} m/s a las ${esc(S.wd)} h · ${esc(S.te)} °C</p><table><tr><th>Dist. (m)</th><th>Elev. (mil)</th><th>Clics</th><th>Corr. horiz. (mil)</th><th>Clics</th><th>Vel. (m/s)</th><th>Energía (J)</th></tr>${rows}</table><p>Generada con la Calculadora Balística REX. Verifica siempre en diana.</p><script>addEventListener("load",()=>print())<\/script></body></html>`);w.document.close()};
 $("sc-d").onchange=()=>{SC.el=0;SC.hz=0;renderScope(ROWS,parseFloat(S&&S.ck)||.1)};
 $("sc-tg").onchange=e=>{const t=catalogTargets().find(x=>x.id===e.target.value);if(t&&targetLocked(t)){e.target.value=DB.target;goPremium(`La diana «${t.name}» es Premium. Sigues con tu diana gratuita actual; pulsa «Volver» para seguir donde estabas.`);return}DB.target=e.target.value;SC.vx=0;SC.vy=0;save();renderTargets();renderScope(ROWS,parseFloat(S&&S.ck)||.1)};
@@ -1812,6 +1850,233 @@ S.r0=String(Math.min(a,b));S.r1=String(b);S.rs=String(s);sync(null);save();rende
 if(calSel)calSel.onchange=()=>{const cal=calSel.value;if(bulletCalLocked(cal)){calSel.value=BL_CAL;goPremium(`El calibre «${cal}» de la biblioteca de balas es Premium. En gratuito puedes usar .22 LR, .222 Remington y .243 Winchester; pulsa «Volver» para seguir donde estabas.`);return}BL_CAL=cal;BL_SEL="";const m=$("bl-msg");if(m)delete m.dataset.keep;renderBulletLib()};
 if(bulSel)bulSel.onchange=()=>{const val=bulSel.value;if(!val)return;const p=val.lastIndexOf("|"),cal=val.slice(0,p),i=parseInt(val.slice(p+1),10);if(bulletCalLocked(cal)){bulSel.value=BL_SEL;goPremium(`Las balas de «${cal}» son Premium. En gratuito puedes usar .22 LR, .222 Remington y .243 Winchester; pulsa «Volver» para seguir donde estabas.`);return}applyBullet(cal,i)};
 if(q)q.oninput=()=>{const m=$("bl-msg");if(m)delete m.dataset.keep;renderBulletLib()};}
+
+// === Cuaderno DOPE ===
+const DOPE_FREE_MAX=20;
+let DOPE_SORT="dist",DOPE_EDIT=null,DOPE_PREVIEW_TIMER=null;
+const DOPE_PRED_TRIED=new Set();
+const dopeList=()=>{if(!P)return[];if(!Array.isArray(P.dope))P.dope=[];return P.dope};
+const dopeNum=id=>{const x=parseFloat(String(($(id)||{}).value||"").trim().replace(",","."));return isNaN(x)?null:x};
+const dopeVal=x=>(x===null||x===undefined||x===""||isNaN(Number(x)))?null:Number(x);
+const dopeFmt=(x,n=2)=>x===null||x===undefined||isNaN(x)?"—":Number(x).toFixed(n).replace(".",",");
+const dopeSigned=(x,n=2)=>(x===null||x===undefined||isNaN(x))?"—":(x>0?"+":x<0?"−":"")+dopeFmt(Math.abs(x),n);
+const dopeToday=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dopeDateTxt=iso=>{const m=String(iso||"").match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+"/"+m[2]+"/"+m[1]:(iso||"Sin fecha")};
+function dopeToMil(x,unit,ck){if(x===null)return null;if(unit==="moa")return x/3.43774677;if(unit==="clicks")return ck>0?x*ck:null;return x}
+function dopePrediction(rec){
+ if(!S||!rec||!(rec.dist>0)||rec.dist>PRO_MAX_M)return null;
+ if(v("mv")===null||v("bc")===null||v("gr")===null||v("h")===null||v("zd")===null||(S.mod!=="G1"&&S.mod!=="G7"))return null;
+ const keys=["te","pr","hu","ws","wd"],old={};keys.forEach(k=>old[k]=S[k]);
+ try{
+  if(dopeVal(rec.te)!==null)S.te=String(rec.te);
+  if(dopeVal(rec.pr)!==null)S.pr=String(rec.pr);
+  if(dopeVal(rec.hu)!==null)S.hu=String(rec.hu);
+  if(dopeVal(rec.ws)!==null)S.ws=String(rec.ws);
+  if(dopeVal(rec.wd)!==null)S.wd=String(rec.wd);
+  const rows=calc(v("mv"),[rec.dist],false);
+  return rows.length?{el:rows[0].el,hz:rows[0].hz}:null;
+ }catch(e){return null}finally{keys.forEach(k=>S[k]=old[k])}
+}
+function dopeEnsurePred(rec){
+ if(!LIC.pro||!rec)return false;
+ if(dopeVal(rec.predEl)!==null&&dopeVal(rec.predHz)!==null&&rec.predPro)return false;
+ const key=(P?P.id:"")+":"+rec.id;
+ if(DOPE_PRED_TRIED.has(key))return false;
+ DOPE_PRED_TRIED.add(key);
+ const pred=dopePrediction(rec);
+ if(!pred)return false;
+ rec.predEl=pred.el;rec.predHz=pred.hz;rec.predPro=true;return true;
+}
+function dopeMsg(t,ok){const m=$("dope-msg");if(m){m.textContent=t||"";m.style.color=ok?"#15803d":"#b91c1c"}}
+function dopeFillCurrent(){
+ if(!S)return;
+ $("dope-ws").value=S.ws??"";$("dope-wd").value=S.wd??"";$("dope-te").value=S.te??"";
+ $("dope-pr").value=S.pr??"";$("dope-hu").value=S.hu??"";
+ if(!$("dope-ammo").value.trim())$("dope-ammo").value=S.mu||"";
+ dopePreview();
+}
+function dopeResetForm(fill=true){
+ DOPE_EDIT=null;
+ const t=$("dope-form-title");if(t)t.textContent="➕ Nuevo registro DOPE";
+ const sv=$("dope-save");if(sv)sv.textContent="💾 Guardar registro DOPE";
+ const cx=$("dope-cancel");if(cx)cx.style.display="none";
+ ["dope-dist","dope-el","dope-hz","dope-shots","dope-es","dope-mr","dope-notes"].forEach(id=>{if($(id))$(id).value=""});
+ if($("dope-date"))$("dope-date").value=dopeToday();
+ if($("dope-unit"))$("dope-unit").value="mil";
+ if($("dope-ammo"))$("dope-ammo").value="";
+ if(fill)dopeFillCurrent();else if(S){$("dope-ws").value=S.ws??"";$("dope-wd").value=S.wd??"";$("dope-te").value=S.te??"";$("dope-pr").value=S.pr??"";$("dope-hu").value=S.hu??"";$("dope-ammo").value=S.mu||""}
+ dopeMsg("",true);dopePreview();
+}
+function dopeFormRec(){
+ const unit=$("dope-unit").value,ck=parseFloat(S&&S.ck)||null;
+ const elIn=dopeNum("dope-el"),hzIn=dopeNum("dope-hz");
+ return {
+  date:$("dope-date").value||dopeToday(),dist:dopeNum("dope-dist"),unit,elIn,hzIn,
+  elMil:dopeToMil(elIn,unit,ck),hzMil:dopeToMil(hzIn,unit,ck),clickMil:ck,
+  ws:dopeNum("dope-ws"),wd:dopeNum("dope-wd"),te:dopeNum("dope-te"),pr:dopeNum("dope-pr"),hu:dopeNum("dope-hu"),
+  ammo:$("dope-ammo").value.trim(),shots:dopeNum("dope-shots"),esCm:dopeNum("dope-es"),mrCm:dopeNum("dope-mr"),
+  notes:$("dope-notes").value.trim()
+ };
+}
+function dopeValidate(r){
+ if(!r.date)return "Pon la fecha del registro.";
+ if(!(r.dist>0))return "Pon la distancia en metros.";
+ if(r.elIn===null||r.hzIn===null)return "Pon la elevación y la deriva reales (pueden ser 0).";
+ if(r.unit==="clicks"&&!(r.clickMil>0))return "Para apuntar en clics, elige primero el valor del clic en Datos.";
+ if(r.ws!==null&&r.ws<0)return "El viento no puede ser negativo.";
+ if(r.wd!==null&&(r.wd<0||r.wd>12))return "La dirección del viento va de 0 a 12 horas.";
+ if(r.te!==null&&(r.te<-60||r.te>60))return "Revisa la temperatura.";
+ if(r.pr!==null&&(r.pr<300||r.pr>1200))return "Revisa la presión en hPa.";
+ if(r.hu!==null&&(r.hu<0||r.hu>100))return "La humedad va de 0 a 100 %.";
+ if(r.shots!==null&&(!Number.isInteger(r.shots)||r.shots<1))return "Los impactos deben ser un número entero mayor que 0.";
+ if((r.esCm!==null&&r.esCm<0)||(r.mrCm!==null&&r.mrCm<0))return "La agrupación no puede ser negativa.";
+ return "";
+}
+function dopePreview(){
+ const box=$("dope-preview");if(!box||!S)return;
+ if(!LIC.pro){box.innerHTML='<span class="dope-lock">🔴 Comparación con la predicción REX: con licencia Premium.</span>';return}
+ const r=dopeFormRec();
+ if(!(r.dist>0)){box.textContent="Con Premium, al poner la distancia verás aquí la predicción REX para comparar.";return}
+ const pred=dopePrediction(r);
+ if(!pred){box.textContent=r.dist>PRO_MAX_M?"Sin predicción REX más allá de 3.500 m.":"Sin predicción todavía: completa munición, BC, velocidad, zero y altura del visor.";return}
+ let h=`🔮 <b>Predicción REX a ${dopeFmt(r.dist,0)} m:</b> elevación ${dopeSigned(pred.el)} mil (${dopeSigned(pred.el*3.43774677,1)} MOA) · deriva ${dopeSigned(pred.hz)} mil (${dopeSigned(pred.hz*3.43774677,1)} MOA).`;
+ if(r.elMil!==null&&r.hzMil!==null)h+=`<br>Diferencia real − predicción: elevación <b>${dopeSigned(r.elMil-pred.el)} mil</b> · deriva <b>${dopeSigned(r.hzMil-pred.hz)} mil</b>.`;
+ box.innerHTML=h;
+}
+function dopeSave(){
+ if(!P||!S)return;
+ const list=dopeList(),r=dopeFormRec(),err=dopeValidate(r);
+ if(err){dopeMsg(err,false);return}
+ if(!LIC.pro&&!DOPE_EDIT&&list.length>=DOPE_FREE_MAX){
+  goPremium(`En gratuito el cuaderno DOPE guarda hasta ${DOPE_FREE_MAX} registros por arma y ya tienes ${list.length}. Tus registros se quedan guardados y puedes editarlos o borrarlos; con licencia Premium son ilimitados, con comparación REX y exportación. Pulsa «Volver» para seguir en DOPE.`);
+  return;
+ }
+ const pred=dopePrediction(r);
+ r.predEl=pred?pred.el:null;r.predHz=pred?pred.hz:null;r.predPro=LIC.pro;
+ let old=null,idx=-1;
+ if(DOPE_EDIT){idx=list.findIndex(x=>x.id===DOPE_EDIT);if(idx<0){dopeMsg("Ese registro ya no existe.",false);return}old=list[idx];r.id=old.id;r.createdAt=old.createdAt||Date.now();list[idx]=r}
+ else{r.id=uid();r.createdAt=Date.now();list.push(r)}
+ DOPE_PRED_TRIED.delete(P.id+":"+r.id);
+ if(!save()){
+  if(idx>=0)list[idx]=old;else list.pop();
+  dopeMsg("No queda espacio suficiente en el dispositivo para guardar el registro.",false);return;
+ }
+ const wasEdit=!!DOPE_EDIT;
+ dopeResetForm(true);renderDope();
+ dopeMsg(wasEdit?"✅ Registro DOPE actualizado.":"✅ Registro DOPE guardado en esta arma.",true);
+}
+function dopeEdit(id){
+ const r=dopeList().find(x=>x.id===id);if(!r)return;
+ DOPE_EDIT=id;
+ $("dope-form-title").textContent="✏️ Editar registro DOPE";
+ $("dope-save").textContent="💾 Guardar cambios";
+ $("dope-cancel").style.display="block";
+ $("dope-date").value=r.date||dopeToday();$("dope-dist").value=r.dist??"";$("dope-unit").value=r.unit||"mil";
+ $("dope-el").value=r.elIn??"";$("dope-hz").value=r.hzIn??"";
+ $("dope-ws").value=r.ws??"";$("dope-wd").value=r.wd??"";$("dope-te").value=r.te??"";$("dope-pr").value=r.pr??"";$("dope-hu").value=r.hu??"";
+ $("dope-ammo").value=r.ammo||"";$("dope-shots").value=r.shots??"";$("dope-es").value=r.esCm??"";$("dope-mr").value=r.mrCm??"";$("dope-notes").value=r.notes||"";
+ dopeMsg("Editando el registro de "+dopeFmt(r.dist,0)+" m del "+dopeDateTxt(r.date)+".",true);dopePreview();
+ $("dope-form-title").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function dopeSorted(){
+ const list=[...dopeList()];
+ if(DOPE_SORT==="date")list.sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||(a.dist-b.dist));
+ else list.sort((a,b)=>(a.dist-b.dist)||String(b.date||"").localeCompare(String(a.date||"")));
+ return list;
+}
+function dopeCard(r){
+ const ck=dopeVal(r.clickMil)||parseFloat(S&&S.ck)||null;
+ const unitTxt=r.unit==="moa"?"MOA":r.unit==="clicks"?"clics":"mil";
+ const clicks=(clicksAllowed()&&ck>0)?` · elev. ${dopeSigned(r.elMil/ck,0)} clics · deriva ${dopeSigned(r.hzMil/ck,0)} clics`:(r.unit==="clicks"?"":' · <span class="dope-lock">🔴 clics Premium</span>');
+ const cond=[];
+ if(dopeVal(r.ws)!==null)cond.push(`🌬 Viento ${dopeFmt(r.ws,1)} m/s${dopeVal(r.wd)!==null?" a las "+dopeFmt(r.wd,1)+" h":""}`);
+ if(dopeVal(r.te)!==null)cond.push(`🌡 ${dopeFmt(r.te,1)} °C`);
+ if(dopeVal(r.pr)!==null)cond.push(`${dopeFmt(r.pr,0)} hPa`);
+ if(dopeVal(r.hu)!==null)cond.push(`humedad ${dopeFmt(r.hu,0)} %`);
+ let grp="";
+ if(dopeVal(r.esCm)!==null||dopeVal(r.mrCm)!==null||dopeVal(r.shots)!==null){
+  const parts=[];
+  if(dopeVal(r.shots)!==null)parts.push(r.shots+" impactos");
+  if(dopeVal(r.esCm)!==null)parts.push(`extreme spread ${dopeFmt(r.esCm)} cm (${dopeFmt(r.esCm*10/r.dist*3.43774677)} MOA / ${dopeFmt(r.esCm*10/r.dist,3)} mil)`);
+  if(dopeVal(r.mrCm)!==null)parts.push(`mean radius ${dopeFmt(r.mrCm)} cm (${dopeFmt(r.mrCm*10/r.dist*3.43774677)} MOA / ${dopeFmt(r.mrCm*10/r.dist,3)} mil)`);
+  grp=`<div class="dope-meta">🎯 Agrupación: ${parts.join(" · ")}</div>`;
+ }
+ let cmp;
+ if(!LIC.pro)cmp='<div class="dope-cmp dope-lock">🔴 Comparación con la predicción REX: con licencia Premium.</div>';
+ else if(dopeVal(r.predEl)!==null&&dopeVal(r.predHz)!==null){
+  const de=r.elMil-r.predEl,dh=r.hzMil-r.predHz;
+  cmp=`<div class="dope-cmp">🔮 <b>Predicción REX al guardar:</b> elev. ${dopeSigned(r.predEl)} mil · deriva ${dopeSigned(r.predHz)} mil.<br><b>Diferencia real − predicción:</b> elev. ${dopeSigned(de)} mil (${dopeSigned(de*3.43774677,1)} MOA) · deriva ${dopeSigned(dh)} mil (${dopeSigned(dh*3.43774677,1)} MOA).</div>`;
+ }else cmp='<div class="dope-cmp">🔮 Sin predicción REX para este registro (distancia mayor de 3.500 m o datos del arma incompletos al guardarlo).</div>';
+ return `<div class="cd dope-card"><div class="dope-head"><span class="dope-dist">${dopeFmt(r.dist,0)} m</span><span class="dope-date">${esc(dopeDateTxt(r.date))}</span></div>
+ <div class="dope-main">⬆ Elevación real <b>${dopeSigned(r.elMil)} mil</b> (${dopeSigned(r.elMil*3.43774677,1)} MOA)<br>↔ Deriva real <b>${dopeSigned(r.hzMil)} mil</b> (${dopeSigned(r.hzMil*3.43774677,1)} MOA)${clicks}<br><small>Apuntado en ${unitTxt}: elev. ${dopeSigned(r.elIn)} · deriva ${dopeSigned(r.hzIn)}</small></div>
+ ${cond.length?`<div class="dope-meta">${cond.join(" · ")}</div>`:""}
+ ${r.ammo?`<div class="dope-meta">🧰 Munición: ${esc(r.ammo)}</div>`:""}
+ ${grp}
+ ${r.notes?`<div class="dope-meta">📝 ${esc(r.notes)}</div>`:""}
+ ${cmp}
+ <div class="dope-actions"><button type="button" class="bt o" data-dope-edit="${esc(r.id)}">✏️ Editar</button><button type="button" class="bt dope-del" data-dope-del="${esc(r.id)}">🗑 Borrar</button></div></div>`;
+}
+function renderDope(){
+ const listEl=$("dope-list"),count=$("dope-count");if(!listEl||!count)return;
+ document.querySelectorAll("[data-dope-sort]").forEach(b=>b.classList.toggle("on",b.dataset.dopeSort===DOPE_SORT));
+ const csv=$("dope-exp-csv"),json=$("dope-exp-json");
+ if(csv)csv.textContent=LIC.pro?"⬇ Exportar CSV":"🔴 Exportar CSV Premium";
+ if(json)json.textContent=LIC.pro?"⬇ Exportar JSON":"🔴 Exportar JSON Premium";
+ if(!P){count.textContent="Abre un arma para ver su cuaderno DOPE.";listEl.innerHTML="";return}
+ let changed=false;dopeList().forEach(r=>{if(dopeEnsurePred(r))changed=true});if(changed)save();
+ const list=dopeSorted();
+ count.innerHTML=LIC.pro?`<b>${list.length}</b> registros · Premium: ilimitados, con comparación y exportación.`:`<span style="color:#15803d;font-weight:800">🟢 Gratis:</span> <b>${list.length} / ${DOPE_FREE_MAX}</b> registros en esta arma. <span style="color:#b91c1c;font-weight:800">🔴 Premium:</span> ilimitados, comparación REX y exportación.`;
+ listEl.innerHTML=list.length?list.map(dopeCard).join(""):'<div class="cd"><b>Todavía no hay registros DOPE en esta arma.</b><br>Apunta arriba tu primer tiro real: fecha, distancia, elevación y deriva que necesitaste.</div>';
+ dopePreview();
+}
+function dopeDownload(name,content,type){
+ const blob=new Blob([content],{type}),a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function dopeExport(kind){
+ if(!LIC.pro){goPremium("Exportar el cuaderno DOPE en CSV o JSON es una función Premium. Tus registros se quedan guardados en el arma; pulsa «Volver» para seguir en DOPE.");return}
+ if(!P||!dopeList().length){dopeMsg("No hay registros DOPE para exportar en esta arma.",false);return}
+ let changed=false;dopeList().forEach(r=>{if(dopeEnsurePred(r))changed=true});if(changed)save();
+ const rows=dopeSorted().map(r=>({...r,
+  elMoa:r.elMil*3.43774677,hzMoa:r.hzMil*3.43774677,
+  predElMoa:dopeVal(r.predEl)===null?null:r.predEl*3.43774677,
+  predHzMoa:dopeVal(r.predHz)===null?null:r.predHz*3.43774677,
+  diffElMil:dopeVal(r.predEl)===null?null:r.elMil-r.predEl,
+  diffHzMil:dopeVal(r.predHz)===null?null:r.hzMil-r.predHz}));
+ const base="rex-dope-"+String(P.name||"arma").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+ if(kind==="json"){
+  dopeDownload(base+".json",JSON.stringify({app:"REX",tipo:"cuaderno-dope",version:1,arma:P.name,municionPerfil:S?S.mu||"":"",exportado:new Date().toISOString(),registros:rows},null,2),"application/json");
+ }else{
+  const cols=[["fecha","date"],["distancia_m","dist"],["unidad_apuntada","unit"],["elevacion_apuntada","elIn"],["deriva_apuntada","hzIn"],["elevacion_real_mil","elMil"],["deriva_real_mil","hzMil"],["elevacion_real_moa","elMoa"],["deriva_real_moa","hzMoa"],["clic_mil","clickMil"],["viento_ms","ws"],["viento_horas","wd"],["temperatura_c","te"],["presion_hpa","pr"],["humedad_pct","hu"],["municion","ammo"],["impactos","shots"],["extreme_spread_cm","esCm"],["mean_radius_cm","mrCm"],["prediccion_elevacion_mil","predEl"],["prediccion_deriva_mil","predHz"],["diferencia_elevacion_mil","diffElMil"],["diferencia_deriva_mil","diffHzMil"],["notas","notes"]];
+  const cell=x=>{if(x===null||x===undefined)return"";const t=typeof x==="number"?String(x).replace(".",","):String(x);return /[";\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t};
+  const csv="\ufeff"+cols.map(c=>c[0]).join(";")+"\n"+rows.map(r=>cols.map(c=>cell(r[c[1]])).join(";")).join("\n")+"\n";
+  dopeDownload(base+".csv",csv,"text/csv;charset=utf-8");
+ }
+ dopeMsg("✅ Cuaderno DOPE exportado ("+rows.length+" registros).",true);
+}
+if($("dope-save"))$("dope-save").onclick=dopeSave;
+if($("dope-cancel"))$("dope-cancel").onclick=()=>{dopeResetForm(true);renderDope()};
+if($("dope-current"))$("dope-current").onclick=()=>{dopeFillCurrent();dopeMsg("Condiciones actuales copiadas al formulario.",true)};
+document.querySelectorAll("[data-dope-sort]").forEach(b=>b.onclick=()=>{DOPE_SORT=b.dataset.dopeSort;renderDope()});
+if($("dope-exp-csv"))$("dope-exp-csv").onclick=()=>dopeExport("csv");
+if($("dope-exp-json"))$("dope-exp-json").onclick=()=>dopeExport("json");
+["dope-dist","dope-el","dope-hz","dope-unit","dope-ws","dope-wd","dope-te","dope-pr","dope-hu"].forEach(id=>{
+ const el=$(id);if(el)el.addEventListener("input",()=>{clearTimeout(DOPE_PREVIEW_TIMER);DOPE_PREVIEW_TIMER=setTimeout(dopePreview,350)});
+});
+if($("dope-list"))$("dope-list").onclick=e=>{
+ const ed=e.target.closest("[data-dope-edit]"),del=e.target.closest("[data-dope-del]");
+ if(ed){dopeEdit(ed.dataset.dopeEdit);return}
+ if(del){
+  if(del.dataset.confirm!=="1"){del.dataset.confirm="1";del.textContent="¿Seguro? Toca otra vez para borrar";return}
+  const list=dopeList(),i=list.findIndex(x=>x.id===del.dataset.dopeDel);
+  if(i>=0){const removed=list.splice(i,1)[0];if(!save()){list.splice(i,0,removed);dopeMsg("No se pudo borrar el registro.",false);return}
+   if(DOPE_EDIT===removed.id)dopeResetForm(true);
+   renderDope();dopeMsg("🗑 Registro DOPE borrado.",true)}
+ }
+};
+window.REX_DOPE={freeMax:DOPE_FREE_MAX,toMil:dopeToMil,prediction:dopePrediction,validate:dopeValidate,sorted:dopeSorted};
+
 loadLic();
 {const sp=$("sp-img");if(sp&&!(sp.getAttribute("src")||"").startsWith("data:")&&(sp.dataset.fb||(sp.complete&&sp.naturalWidth===0)))setPubAssets()}
 
