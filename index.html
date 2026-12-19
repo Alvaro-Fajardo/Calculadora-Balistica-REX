@@ -212,7 +212,7 @@ input[type="file"]{height:auto;padding:6px 8px}
 #bl-card{border:2px solid #14532d}
 #bl-msg{font-size:14px;line-height:1.5}
 .pm-txt{font-size:15px;line-height:1.5;margin:0 0 10px}
-</style>
+.grp-wrap{position:relative;line-height:0;background:#111;border-radius:12px;overflow:hidden;touch-action:manipulation}.grp-wrap img{width:100%;display:block}.grp-pt{position:absolute;width:22px;height:22px;margin:-11px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #0008;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff;line-height:1}.grp-aim{background:#2563eb}.grp-cal{background:#f59e0b}.grp-hit{background:#dc2626}.grp-poi{background:#16a34a;width:28px;height:28px;margin:-14px}.grp-modes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.grp-modes button.on{outline:4px solid #16a34a}.grp-res{font-size:17px;line-height:1.55}.grp-res b{font-size:20px}</style>
 </head>
 <body>
 <section id="sp" class="screen on">
@@ -228,7 +228,7 @@ input[type="file"]{height:auto;padding:6px 8px}
 <div id="pl"></div>
 <div class="cd ad"><label>Nueva arma<input id="nn" placeholder="Ej.: 6,5 Creedmoor"></label><button type="button" class="bt" id="ad">Añadir</button></div>
 <div class="cd" id="hm-msg" style="display:none;background:#fff1f2;border:1.5px solid #b91c1c;color:#7f1d1d;font-size:14px;font-weight:600"></div>
-<div class="cd" id="lc"><b>Licencia</b><p class="lg" id="ls" style="margin:6px 0"></p><div style="display:flex;gap:8px"><input id="lk" placeholder="Pega aquí tu clave" autocomplete="off"><button class="bt" id="la">Activar</button></div><button class="bt o" id="lb" style="display:none;width:100%;margin-top:8px">Comprar Premium</button><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button type="button" class="bt" id="exp-p" style="flex:1">Exportar perfiles 🔒</button><label class="bt" style="flex:1;text-align:center">Importar perfiles 🔒<input id="imp-p" type="file" accept="application/json,.json" style="display:none"></label><button type="button" class="bt" id="print-card" style="flex:1">Tarjeta imprimible 🔒</button></div><p class="lg" id="exp-msg" style="margin:6px 0 0"></p><p class="lg" style="margin:8px 0 0"><b>Prueba Premium gratuita de 15 días</b> desde el primer uso, con todo desbloqueado. Al caducar, vuelta a la versión gratuita capada salvo licencia.<br><b>Gratis para empezar:</b> 1 arma, cálculo básico (caída, viento, temperatura, presión y humedad), tabla mil/MOA hasta 600 m, BC simple y visor con retículas y dianas básicas y biblioteca de balas en .22 LR, .222 Remington y .243 Winchester.<br><b>Premium · 6 € una sola vez, de por vida, sin suscripciones:</b> armas ilimitadas, alcances hasta 3.500 m, BC por tramos, Coriolis y azimut, deriva por giro (spin drift), calibración con fuego real, tabla completa con clics, energía, Mach y zona transónica, las 41 retículas, dianas propias, biblioteca completa de balas, exportar/importar perfiles y tarjeta imprimible.</p></div>
+<div class="cd" id="lc"><b>Licencia</b><p class="lg" id="ls" style="margin:6px 0"></p><div style="display:flex;gap:8px"><input id="lk" placeholder="Pega aquí tu clave" autocomplete="off"><button class="bt" id="la">Activar</button></div><button class="bt o" id="lb" style="display:none;width:100%;margin-top:8px">Comprar Premium</button><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button type="button" class="bt" id="exp-p" style="flex:1">Exportar perfiles 🔒</button><label class="bt" style="flex:1;text-align:center">Importar perfiles 🔒<input id="imp-p" type="file" accept="application/json,.json" style="display:none"></label><button type="button" class="bt" id="print-card" style="flex:1">Tarjeta imprimible 🔒</button></div><p class="lg" id="exp-msg" style="margin:6px 0 0"></p><p class="lg" style="margin:8px 0 0"><b>Prueba Premium gratuita de 15 días</b> desde el primer uso, con todo desbloqueado. Al caducar, vuelta a la versión gratuita capada salvo licencia.<br><b>Gratis para empezar:</b> 1 arma, cálculo básico (caída, viento, temperatura, presión y humedad), tabla mil/MOA hasta 600 m, BC simple y visor con retículas y dianas básicas y biblioteca de balas en .22 LR, .222 Remington y .243 Winchester, y agrupación por foto hasta 5 impactos (extreme spread y POI).<br><b>Premium · 6 € una sola vez, de por vida, sin suscripciones:</b> armas ilimitadas, alcances hasta 3.500 m, BC por tramos, Coriolis y azimut, deriva por giro (spin drift), calibración con fuego real, tabla completa con clics, energía, Mach y zona transónica, las 41 retículas, dianas propias, biblioteca completa de balas, exportar/importar perfiles, tarjeta imprimible y agrupación avanzada por foto (más de 5 impactos, mean radius y corrección en clics).</p></div>
 </section>
 
 <section id="ap" class="screen app">
@@ -390,7 +390,19 @@ input[type="file"]{height:auto;padding:6px 8px}
 <div class="tg-bar"><button type="button" class="bt tg-mode-btn" id="tg-del-mode" style="flex:1">Borrar diana (toca la que quieras quitar)</button><button type="button" class="bt o" id="tg-restore" style="display:none">Restaurar iniciales</button></div>
 <div id="tg-grid" class="tg-grid"></div>
 </div>
-<nav id="nv"><button data-t="card" class="on">Tarjeta</button><button data-t="data">Datos</button><button data-t="tab">Tabla</button><button data-t="targets">Dianas</button><button data-t="scope">Visor</button></nav>
+<div id="v-group" class="vw">
+<details class="cd guide" open><summary><span>ℹ Agrupación por foto</span><span>▾</span></summary><p><span style="color:#15803d;font-weight:800">🟢 Gratis:</span> foto, hasta 5 impactos, <b>extreme spread</b> y <b>POI</b> en cm, MOA y mil. <span style="color:#b91c1c;font-weight:800">🔴 Con licencia Premium:</span> más de 5 impactos, <b>mean radius</b> y corrección en clics. La foto no sale de tu móvil.</p></details>
+<div class="cd"><h3>1 · Foto de la diana</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label class="bt o" style="text-align:center;padding:14px">📷 Hacer foto<input id="grp-cam" type="file" accept="image/*" capture="environment" style="display:none"></label><label class="bt" style="text-align:center;padding:14px">🖼️ Elegir de la galería<input id="grp-gal" type="file" accept="image/*" style="display:none"></label></div>
+<div class="g" style="margin-top:10px"><label>Distancia de tiro (m)<input id="grp-dist" type="number" inputmode="decimal" step="1" min="1" value="100"></label><label>Tamaño de la referencia (cm)<input id="grp-ref" type="number" inputmode="decimal" step="0.1" min="0.1" value="10"></label><label>Diámetro de bala (mm, opcional)<input id="grp-dia" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Ej.: 7,82"></label></div>
+<p class="lg">Referencia: marca dos puntos separados por una medida conocida (anillo, cuadrícula o diámetro de un impacto si pones ese tamaño en cm).</p></div>
+<div class="cd"><h3>2 · Marca tocando la foto</h3><div class="grp-modes"><button type="button" class="bt" data-grp-mode="aim">🎯 Centro / punto de mira</button><button type="button" class="bt" data-grp-mode="cal">📏 Calibrar escala</button><button type="button" class="bt o on" data-grp-mode="hit">🔴 Impactos</button></div>
+<div id="grp-wrap" class="grp-wrap" style="margin-top:10px"><img id="grp-img" alt="Foto de la diana para medir la agrupación"><div id="grp-points"></div></div>
+<p class="lg" id="grp-msg">Primero haz o elige una foto.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" class="bt" id="grp-undo">↩ Deshacer último</button><button type="button" class="bt" id="grp-clear">Borrar marcas</button></div></div>
+<div class="cd"><h3>3 · Resultado</h3><div id="grp-res" class="grp-res">Marca el centro, calibra con dos puntos y toca cada impacto.</div></div>
+<div class="cd"><h3>Conversor MOA ↔ miliradianes</h3><div class="g"><label>MOA<input id="conv-moa" type="number" inputmode="decimal" step="0.01" placeholder="Ej.: 1"></label><label>Miliradianes (mil)<input id="conv-mil" type="number" inputmode="decimal" step="0.001" placeholder="Ej.: 0,291"></label></div><p class="lg">1 mil = 3,438 MOA · 1 MOA = 0,291 mil.</p></div>
+</div>
+<nav id="nv"><button data-t="card" class="on">Tarjeta</button><button data-t="data">Datos</button><button data-t="tab">Tabla</button><button data-t="targets">Dianas</button><button data-t="scope">Visor</button><button data-t="group">Agrupación</button></nav>
 </section>
 
 <div id="rm" class="md-ov" role="dialog" aria-modal="true" aria-labelledby="rm-t">
@@ -722,7 +734,7 @@ function navWrite(replace){const st={rex:1,...NAV,scroll:window.scrollY||0};try{
 function navPush(patch,replace){if(NAV_APPLY)return;try{history.replaceState({rex:1,...NAV,scroll:window.scrollY||0},"",navHash())}catch(e){}NAV={...NAV,...patch,idx:replace?NAV.idx:NAV.idx+1};navWrite(!!replace)}
 function applyNav(st){if(!st)return;NAV_APPLY=true;NAV={screen:st.screen||"sp",tab:st.tab||NAV.tab||"card",modal:st.modal||null,idx:st.idx||0};document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===NAV.screen));if(NAV.screen==="ap"&&typeof tab==="function")tab(NAV.tab,{fromPop:true});["rm","pm"].forEach(id=>{const el=$(id);if(el)el.classList.toggle("on",NAV.modal===id)});if(NAV.screen==="hm"&&typeof home==="function")home();NAV_APPLY=false;window.scrollTo(0,st.scroll||0)}
 addEventListener("popstate",e=>{if(e.state&&e.state.rex)applyNav(e.state)});
-addEventListener("hashchange",()=>{if(!NAV_HASH)return;const m=location.hash.match(/^#rex-(sp|hm|ap)(?:-(card|data|tab|targets|scope))?(?:-(rm|pm))?$/);if(m)applyNav({screen:m[1],tab:m[2]||NAV.tab,modal:m[3]||null,idx:Math.max(0,NAV.idx-1),scroll:0})});
+addEventListener("hashchange",()=>{if(!NAV_HASH)return;const m=location.hash.match(/^#rex-(sp|hm|ap)(?:-(card|data|tab|targets|scope|group))?(?:-(rm|pm))?$/);if(m)applyNav({screen:m[1],tab:m[2]||NAV.tab,modal:m[3]||null,idx:Math.max(0,NAV.idx-1),scroll:0})});
 try{history.replaceState({rex:1,...NAV,scroll:0},"",navHash())}catch(e){NAV_HASH=true}
 function go(id,opts={}){const changed=NAV.screen!==id;document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));if(changed&&!opts.fromPop)navPush({screen:id,modal:null},opts.replace);else NAV.screen=id}
 function openModal(id){const el=$(id);if(!el||el.classList.contains("on"))return;el.classList.add("on");navPush({modal:id})}
@@ -815,7 +827,7 @@ const dlb=$("dl");if(dlb){delete dlb.dataset.c;dlb.textContent="Eliminar arma";b
 const rb=$("rq-box");if(rb)rb.style.display="none";
 $("pn").value=P.name;$("tn").textContent=P.name;renderRifleImg();setRifleStatus(P.imgMsg||"");sync(null);tab("card");go("ap");say("");render();window.scrollTo(0,0);if(!skipModal){openRangeModal();if((!P.img||P.imgVer!==6)&&!P.imgManual&&P.imgSkip!==P.name&&(P.imgQuery!==P.name||P.imgVer!==6))updateRiflePhotoFor(P,P.name,true)}}
 function b_reset(dlb){dlb.textContent="Eliminar arma";dlb.style.background="";dlb.style.color=""}
-function tab(t,opts={}){const changed=NAV.tab!==t;["card","data","tab","targets","scope"].forEach(x=>$("v-"+x).classList.toggle("on",x===t));document.querySelectorAll("#nv button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));if(t==="targets")renderTargets();if(!opts.fromPop&&$("ap").classList.contains("on")&&changed)navPush({tab:t,modal:null});else NAV.tab=t;if(!opts.fromPop)window.scrollTo(0,0)}
+function tab(t,opts={}){const changed=NAV.tab!==t;["card","data","tab","targets","scope","group"].forEach(x=>$("v-"+x).classList.toggle("on",x===t));document.querySelectorAll("#nv button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));if(t==="targets")renderTargets();if(!opts.fromPop&&$("ap").classList.contains("on")&&changed)navPush({tab:t,modal:null});else NAV.tab=t;if(!opts.fromPop)window.scrollTo(0,0)}
 function summary(){
 let ck=S.ck;for(const [,fs] of F)for(const f of fs)if(f[0]==="ck"){const o=f[3].find(o=>String(o[1])===S.ck);if(o)ck=o[0]}
 const q=(x,u)=>x!==""&&x!=null?esc(x)+u:"—";
@@ -1802,6 +1814,54 @@ if(bulSel)bulSel.onchange=()=>{const val=bulSel.value;if(!val)return;const p=val
 if(q)q.oninput=()=>{const m=$("bl-msg");if(m)delete m.dataset.keep;renderBulletLib()};}
 loadLic();
 {const sp=$("sp-img");if(sp&&!(sp.getAttribute("src")||"").startsWith("data:")&&(sp.dataset.fb||(sp.complete&&sp.naturalWidth===0)))setPubAssets()}
+
+// === Agrupación por foto ===
+const GRP={mode:"hit",aim:null,cal:[],hits:[],url:""};
+const grpNum=id=>parseFloat(String(($(id)||{}).value||"").replace(",","."));
+function grpCalc(hits,aim,cal,refCm,distM){
+ if(!hits.length||cal.length<2||!(refCm>0)||!(distM>0))return null;
+ const calPx=Math.hypot(cal[1].x-cal[0].x,cal[1].y-cal[0].y);if(!calPx)return null;
+ const cmPx=refCm/calPx,poi={x:hits.reduce((a,p)=>a+p.x,0)/hits.length,y:hits.reduce((a,p)=>a+p.y,0)/hits.length};
+ let es=0;for(let i=0;i<hits.length;i++)for(let j=i+1;j<hits.length;j++)es=Math.max(es,Math.hypot(hits[i].x-hits[j].x,hits[i].y-hits[j].y));
+ const mr=hits.reduce((a,p)=>a+Math.hypot(p.x-poi.x,p.y-poi.y),0)/hits.length;
+ const ang=cm=>({cm,mil:cm*10/distM,moa:cm*10/distM*3.43774677});
+ const dx=aim?(poi.x-aim.x)*cmPx:null,dy=aim?(poi.y-aim.y)*cmPx:null;
+ return{poi,es:ang(es*cmPx),mr:ang(mr*cmPx),dx,dy,dxMil:dx===null?null:dx*10/distM,dyMil:dy===null?null:dy*10/distM};
+}
+window.REX_GROUP={calc:grpCalc,moaToMil:x=>x/3.43774677,milToMoa:x=>x*3.43774677};
+function grpRender(){
+ const img=$("grp-img"),box=$("grp-points");if(!img||!box)return;
+ const pt=(p,cls,txt)=>p?`<span class="grp-pt ${cls}" style="left:${p.x/img.naturalWidth*100}%;top:${p.y/img.naturalHeight*100}%">${txt}</span>`:"";
+ let poi=null;const r=grpCalc(GRP.hits,GRP.aim,GRP.cal,grpNum("grp-ref"),grpNum("grp-dist"));if(r)poi=r.poi;
+ box.innerHTML=pt(GRP.aim,"grp-aim","◎")+GRP.cal.map((p,i)=>pt(p,"grp-cal",i+1)).join("")+GRP.hits.map((p,i)=>pt(p,"grp-hit",i+1)).join("")+pt(poi,"grp-poi","POI");
+ const res=$("grp-res"),msg=$("grp-msg");
+ if(!GRP.url){msg.textContent="Primero haz o elige una foto.";return}
+ msg.textContent=`Centro: ${GRP.aim?"marcado":"sin marcar"} · Calibración: ${GRP.cal.length}/2 · Impactos: ${GRP.hits.length}${LIC.pro?"":" / 5 gratis"}`;
+ if(!r){res.textContent="Marca el centro, calibra con dos puntos y toca cada impacto.";return}
+ const f=(a)=>`<b>${a.cm.toFixed(2)} cm</b> · ${a.moa.toFixed(2)} MOA · ${a.mil.toFixed(3)} mil`;
+ const dia=grpNum("grp-dia"),esEdge=dia>0?Math.max(0,r.es.cm-dia/10):null;
+ let h=`<p>🎯 <b>Extreme spread:</b> ${f(r.es)}${esEdge!==null?`<br><small>Descontando el diámetro de bala: ${esEdge.toFixed(2)} cm</small>`:""}</p>`;
+ h+=LIC.pro?`<p>⭕ <b>Mean radius:</b> ${f(r.mr)}</p>`:`<p style="color:#b91c1c"><b>🔴 Mean radius:</b> con licencia Premium.</p>`;
+ if(r.dx!==null){const horiz=r.dx===0?"centrado":`${Math.abs(r.dx).toFixed(2)} cm a la ${r.dx>0?"derecha":"izquierda"} (${Math.abs(r.dxMil*3.43774677).toFixed(2)} MOA / ${Math.abs(r.dxMil).toFixed(3)} mil)`,vert=r.dy===0?"a la altura del centro":`${Math.abs(r.dy).toFixed(2)} cm ${r.dy>0?"bajo":"alto"} (${Math.abs(r.dyMil*3.43774677).toFixed(2)} MOA / ${Math.abs(r.dyMil).toFixed(3)} mil)`;
+  h+=`<p>📍 <b>POI (centro de la agrupación):</b> ${horiz} y ${vert} respecto al punto de mira.</p>`;
+  if(clicksAllowed()&&S&&parseFloat(S.ck)>0){const ck=parseFloat(S.ck),cx=Math.round(Math.abs(r.dxMil)/ck),cy=Math.round(Math.abs(r.dyMil)/ck);
+   h+=`<p>🔧 <b>Corrección sugerida</b> (clic de ${ck} mil): <b>${cx} clics a la ${r.dx>0?"izquierda":"derecha"}</b> y <b>${cy} clics ${r.dy>0?"arriba":"abajo"}</b>.</p>`}
+  else h+=`<p style="color:#b91c1c"><b>🔴 Corrección en clics:</b> con licencia Premium (gratis con .22 LR, .222 Remington y .243 Winchester).</p>`}
+ res.innerHTML=h;
+}
+function grpPhoto(file){if(!file)return;if(GRP.url)URL.revokeObjectURL(GRP.url);GRP.url=URL.createObjectURL(file);GRP.aim=null;GRP.cal=[];GRP.hits=[];const img=$("grp-img");img.onload=grpRender;img.src=GRP.url}
+["grp-cam","grp-gal"].forEach(id=>{const el=$(id);if(el)el.onchange=e=>grpPhoto(e.target.files[0])});
+document.querySelectorAll("[data-grp-mode]").forEach(b=>b.onclick=()=>{GRP.mode=b.dataset.grpMode;document.querySelectorAll("[data-grp-mode]").forEach(x=>x.classList.toggle("on",x===b))});
+const grpWrap=$("grp-wrap");
+if(grpWrap)grpWrap.onclick=e=>{const img=$("grp-img");if(!GRP.url||!img.naturalWidth)return;const r=img.getBoundingClientRect(),p={x:(e.clientX-r.left)/r.width*img.naturalWidth,y:(e.clientY-r.top)/r.height*img.naturalHeight};
+ if(GRP.mode==="aim")GRP.aim=p;else if(GRP.mode==="cal"){GRP.cal.push(p);if(GRP.cal.length>2)GRP.cal=[p]}
+ else{if(!LIC.pro&&GRP.hits.length>=5){goPremium("En gratuito puedes marcar hasta 5 impactos y ver extreme spread y POI. Con licencia Premium marcas más impactos y ves mean radius y corrección en clics; pulsa «Volver» para seguir en Agrupación.");return}GRP.hits.push(p)}
+ grpRender()};
+if($("grp-undo"))$("grp-undo").onclick=()=>{if(GRP.mode==="hit")GRP.hits.pop();else if(GRP.mode==="cal")GRP.cal.pop();else GRP.aim=null;grpRender()};
+if($("grp-clear"))$("grp-clear").onclick=()=>{GRP.aim=null;GRP.cal=[];GRP.hits=[];grpRender()};
+["grp-dist","grp-ref","grp-dia"].forEach(id=>{const el=$(id);if(el)el.oninput=grpRender});
+if($("conv-moa"))$("conv-moa").oninput=e=>{const x=parseFloat(e.target.value);$("conv-mil").value=isNaN(x)?"":(x/3.43774677).toFixed(3)};
+if($("conv-mil"))$("conv-mil").oninput=e=>{const x=parseFloat(e.target.value);$("conv-moa").value=isNaN(x)?"":(x*3.43774677).toFixed(2)};
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>
