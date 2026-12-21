@@ -221,7 +221,33 @@ textarea{font:16px/1.35 system-ui,sans-serif;width:100%;color:var(--tx);backgrou
 .dope-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.dope-actions button{padding:14px}.dope-del{background:#b91c1c!important;color:#fff!important}
 .dope-big{width:100%;padding:16px;font-size:18px}.dope-msg{font-weight:700;margin:8px 0 0}
 .dope-photo{display:block;width:100%;padding:0;margin-top:10px;border:3px solid var(--bk);border-radius:12px;overflow:hidden;background:#111;cursor:pointer}.dope-photo img{display:block;width:100%;max-height:320px;object-fit:contain}.dope-photo span{display:block;padding:12px;background:#fff9f2;font-size:16px;font-weight:800;color:var(--tx)}
-#dope-photo-view{position:fixed;inset:0;z-index:999;background:#000e;display:none;flex-direction:column;padding:14px;box-sizing:border-box}#dope-photo-view.on{display:flex}#dope-photo-view img{flex:1;min-height:0;width:100%;object-fit:contain}#dope-photo-close{width:100%;padding:16px;font-size:18px;margin-top:12px}</style>
+#dope-photo-view{position:fixed;inset:0;z-index:999;background:#000e;display:none;flex-direction:column;padding:14px;box-sizing:border-box}#dope-photo-view.on{display:flex}#dope-photo-view img{flex:1;min-height:0;width:100%;object-fit:contain}#dope-photo-close{width:100%;padding:16px;font-size:18px;margin-top:12px}
+/* Manual REX */
+#nv{grid-template-columns:repeat(4,1fr);display:grid}
+#nv button{min-height:46px;font-size:14px}
+.vw{padding-bottom:150px}
+.manual-hero h3,.manual-toc h3,.manual-sec h3{font-size:24px;margin:0 0 10px}
+.manual-hero p,.manual-sec p,.manual-sec li{font-size:17px;line-height:1.55}
+.manual-jump{font-size:16px;font-weight:800;color:var(--tx);margin:14px 0}
+.manual-jump select{height:54px;font-size:17px;margin-top:6px}
+.manual-print-btn,.manual-top-btn{width:100%;padding:16px;font-size:18px;margin:8px 12px;width:calc(100% - 24px)}
+.manual-hero .manual-print-btn{margin:8px 0;width:100%}
+.manual-toc{display:grid;gap:8px}
+.manual-toc button{width:100%;text-align:left;padding:15px;font:inherit;font-size:17px;font-weight:800;background:var(--bk);color:var(--or);border:0;border-radius:10px}
+.manual-sec,.manual-toc{scroll-margin-top:76px}
+.manual-sec h4{font-size:19px;margin:20px 0 6px}
+.manual-sec ol,.manual-sec ul{padding-left:24px}
+.manual-sec li{margin:7px 0}
+.manual-warn{background:#fff1f2;border:2px solid #b91c1c;border-radius:10px;padding:12px;font-size:17px;line-height:1.5;margin:12px 0}
+.manual-free{color:#15803d}.manual-prem{color:#b91c1c}
+.manual-table-wrap{overflow-x:auto}
+.manual-table{border-collapse:collapse;width:100%;min-width:560px;background:#fff9f2}
+.manual-table th,.manual-table td{border:1px solid #c9966a;padding:9px;text-align:left;vertical-align:top;line-height:1.4}
+.manual-table th{background:var(--bk);color:var(--or)}
+.manual-glossary dt{font-weight:900;font-size:17px;margin-top:12px}
+.manual-glossary dd{margin:3px 0 0;font-size:17px;line-height:1.5}
+@media print{#nv,.hd,.manual-toc,.manual-jump,.manual-print-btn,.manual-top-btn{display:none!important}body{background:#fff}.app{background:#fff}.vw{display:none!important}#v-manual{display:block!important;padding:0}.cd{break-inside:avoid;border:1px solid #999;background:#fff}}
+</style>
 </head>
 <body>
 <section id="sp" class="screen on">
@@ -446,7 +472,363 @@ textarea{font:16px/1.35 system-ui,sans-serif;width:100%;color:var(--tx);backgrou
 <div id="dope-list"></div>
 </div>
 <div id="dope-photo-view" role="dialog" aria-modal="true" aria-label="Foto de la agrupación"><img id="dope-photo-img" alt="Foto de la diana guardada en DOPE"><button type="button" class="bt o" id="dope-photo-close">✕ Cerrar foto</button></div>
-<nav id="nv"><button data-t="card" class="on">Tarjeta</button><button data-t="data">Datos</button><button data-t="tab">Tabla</button><button data-t="targets">Dianas</button><button data-t="scope">Visor</button><button data-t="group">Agrupación</button><button data-t="dope">DOPE</button></nav>
+<div id="v-manual" class="vw">
+<div class="cd manual-hero">
+<h3>📖 Manual de REX</h3>
+<p><b>Calculadora Balística REX.</b> Este manual está dentro de la app: no necesitas salir de REX para consultarlo.</p>
+<p>Usa el selector <b>«Ir a una sección»</b> o toca un tema del índice. Los botones son grandes y dicen exactamente qué hacen.</p>
+<label class="manual-jump">Ir a una sección
+<select id="manual-select" aria-label="Ir a una sección del manual">
+<option value="">Elige una sección…</option>
+<option value="manual-inicio">1. Antes de empezar</option>
+<option value="manual-armas">2. Mis armas y licencia</option>
+<option value="manual-gratis-premium">3. Gratis y Premium</option>
+<option value="manual-datos">4. Datos del arma y la munición</option>
+<option value="manual-tarjeta">5. Tarjeta: viento y cálculo rápido</option>
+<option value="manual-tabla">6. Tabla completa</option>
+<option value="manual-dianas">7. Dianas</option>
+<option value="manual-visor">8. Visor y retículas</option>
+<option value="manual-agrupacion">9. Agrupación por foto</option>
+<option value="manual-dope">10. Cuaderno DOPE</option>
+<option value="manual-copias">11. Copias, perfiles e impresión</option>
+<option value="manual-campo">12. Flujo recomendado en el campo</option>
+<option value="manual-problemas">13. Problemas frecuentes</option>
+<option value="manual-glosario">14. Glosario sencillo</option>
+</select></label>
+<button type="button" class="bt o manual-print-btn" id="manual-print">🖨️ Imprimir manual / Guardar PDF</button>
+<p class="lg">Al imprimir, elige tu impresora o «Guardar como PDF» en la ventana del móvil u ordenador.</p>
+</div>
+
+<div class="cd manual-toc" id="manual-index">
+<h3>Índice</h3>
+<button type="button" data-manual-go="manual-inicio">1. Antes de empezar</button>
+<button type="button" data-manual-go="manual-armas">2. Mis armas y licencia</button>
+<button type="button" data-manual-go="manual-gratis-premium">3. Gratis y Premium</button>
+<button type="button" data-manual-go="manual-datos">4. Datos del arma y la munición</button>
+<button type="button" data-manual-go="manual-tarjeta">5. Tarjeta: viento y cálculo rápido</button>
+<button type="button" data-manual-go="manual-tabla">6. Tabla completa</button>
+<button type="button" data-manual-go="manual-dianas">7. Dianas</button>
+<button type="button" data-manual-go="manual-visor">8. Visor y retículas</button>
+<button type="button" data-manual-go="manual-agrupacion">9. Agrupación por foto</button>
+<button type="button" data-manual-go="manual-dope">10. Cuaderno DOPE</button>
+<button type="button" data-manual-go="manual-copias">11. Copias, perfiles e impresión</button>
+<button type="button" data-manual-go="manual-campo">12. Flujo recomendado en el campo</button>
+<button type="button" data-manual-go="manual-problemas">13. Problemas frecuentes</button>
+<button type="button" data-manual-go="manual-glosario">14. Glosario sencillo</button>
+</div>
+
+<article class="manual-body" id="manual-content">
+<section class="cd manual-sec" id="manual-inicio">
+<h3>1. Antes de empezar</h3>
+<p>REX calcula la trayectoria de tu bala con los datos de tu arma, tu munición, el viento y la atmósfera. También te ayuda a ver la corrección en el visor, medir una agrupación con una foto y guardar lo que pasó de verdad en el cuaderno DOPE.</p>
+<div class="manual-warn"><b>Importante:</b> REX es una ayuda de cálculo, no sustituye tu criterio ni las normas del campo de tiro. Comprueba siempre la corrección en diana, empezando a una distancia segura y conocida. Si un dato de entrada está mal, el resultado también estará mal.</div>
+<h4>Cómo moverte por REX</h4>
+<ol>
+<li>Pulsa <b>ENTRAR</b> en la portada.</li>
+<li>En <b>Mis armas</b>, crea o toca un arma.</li>
+<li>Dentro del arma, usa las pestañas grandes de abajo: <b>Tarjeta, Datos, Tabla, Dianas, Visor, Agrupación, DOPE y Manual</b>.</li>
+<li>Arriba a la izquierda, <b>‹ Armas</b> te devuelve a la lista de armas. Arriba a la derecha, <b>Alcances</b> cambia desde qué distancia, hasta qué distancia y cada cuántos metros se calcula la tabla.</li>
+<li>El botón atrás del móvil cierra primero un aviso abierto y después vuelve a la pestaña o pantalla anterior.</li>
+</ol>
+<h4>Colores que debes recordar</h4>
+<ul>
+<li><b class="manual-free">🟢 Verde = Gratis:</b> puedes elegirlo.</li>
+<li><b class="manual-prem">🔴 Rojo = Con licencia Premium:</b> tocarlo solo muestra un aviso. Pulsa <b>‹ Volver</b> y seguirás donde estabas, sin perder tu selección gratuita.</li>
+<li>El precio Premium se indica una sola vez en el aviso: no es un precio por cada retícula, diana o calibre.</li>
+</ul>
+</section>
+
+<section class="cd manual-sec" id="manual-armas">
+<h3>2. Mis armas y licencia</h3>
+<h4>Crear tu primera arma</h4>
+<ol>
+<li>En <b>Mis armas</b>, escribe el nombre en <b>Nueva arma</b>. Ejemplo: el modelo del rifle o «Mi .308».</li>
+<li>Pulsa <b>Añadir</b>.</li>
+<li>Toca la tarjeta del arma para abrirla.</li>
+<li>Ve a <b>Datos</b> y completa munición, velocidad inicial, BC, peso, zero y altura del visor. Sin esos datos esenciales, REX te avisará de lo que falta.</li>
+</ol>
+<p>La app empieza vacía a propósito: no trae el rifle de otra persona precargado.</p>
+<h4>Foto del arma</h4>
+<p>En <b>Datos</b>, junto al nombre, puedes pulsar <b>Subir foto</b> para poner una foto tuya. Si aparece una foto buscada automáticamente, puedes probar otra o quitarla con la <b>✕</b>. La foto es solo para reconocer el perfil; no cambia el cálculo.</p>
+<h4>Prueba de 15 días y clave Premium</h4>
+<ul>
+<li>Al primer uso tienes <b>15 días de prueba Premium gratuita</b>, con todo desbloqueado.</li>
+<li>Durante la prueba, la tabla puede llegar a 3.500 m aunque todavía no hayas pagado. Por eso puede parecer que la versión gratuita llega más lejos de 600 m.</li>
+<li>Al terminar la prueba, REX vuelve a la versión gratuita capada si no activas una licencia.</li>
+<li>Para activar: vuelve a <b>Mis armas</b>, baja hasta <b>Licencia</b>, pega tu clave en <b>«Pega aquí tu clave»</b> y pulsa <b>Activar</b>.</li>
+<li>Si la venta todavía aparece como «disponible próximamente», ese aviso manda: aún no hay enlace de pago activo dentro de la app.</li>
+</ul>
+</section>
+
+<section class="cd manual-sec" id="manual-gratis-premium">
+<h3>3. Gratis y Premium</h3>
+<p><b>Premium cuesta 6 € una sola vez, de por vida, sin suscripciones</b>, e incluye todas las funciones Premium.</p>
+<div class="manual-table-wrap"><table class="manual-table">
+<tr><th>Función</th><th>🟢 Gratis</th><th>🔴 Premium</th></tr>
+<tr><td>Armas</td><td>1 arma</td><td>Armas ilimitadas y duplicar</td></tr>
+<tr><td>Alcance de tabla</td><td>Hasta 600 m exactos</td><td>Hasta 3.500 m exactos</td></tr>
+<tr><td>Cálculo básico</td><td>Caída, viento, temperatura, presión y humedad</td><td>Todo lo gratuito y los efectos avanzados</td></tr>
+<tr><td>BC</td><td>BC simple</td><td>BC por tramos de velocidad</td></tr>
+<tr><td>Efectos</td><td>Calibre, largo de bala, paso y sentido de estría editables, sin aplicar spin drift</td><td>Spin drift, Coriolis y azimut, ángulo, vientos por tramos y demás campos avanzados</td></tr>
+<tr><td>Biblioteca de balas</td><td>.22 LR, .222 Remington y .243 Winchester</td><td>Todos los calibres de la biblioteca</td></tr>
+<tr><td>Visor</td><td>6 retículas básicas y dianas básicas</td><td>41 retículas y todas las dianas</td></tr>
+<tr><td>Clics en el visor</td><td>Incluidos con .22 LR, .222 Remington y .243 Winchester</td><td>Con cualquier calibre</td></tr>
+<tr><td>Dianas propias</td><td>No</td><td>Subir tus imágenes con su tamaño real</td></tr>
+<tr><td>Agrupación por foto</td><td>Hasta 5 impactos, extreme spread y POI</td><td>Más impactos, mean radius y corrección en clics</td></tr>
+<tr><td>DOPE</td><td>Hasta 20 registros por arma</td><td>Ilimitado, comparación con REX y exportación CSV/JSON</td></tr>
+<tr><td>Perfiles e impresión</td><td>No</td><td>Exportar/importar perfiles y tarjeta de tiro imprimible</td></tr>
+<tr><td>Calibración</td><td>No</td><td>Ajustar velocidad inicial con fuego real</td></tr>
+</table></div>
+<p>Cuando caduca la prueba no se borran tus armas ni tus registros DOPE: solo vuelven los límites gratuitos.</p>
+</section>
+
+<section class="cd manual-sec" id="manual-datos">
+<h3>4. Datos del arma y la munición</h3>
+<p>La pestaña <b>Datos</b> es la base de todo. Si cambias de munición, conviene duplicar el arma en Premium o corregir los datos antes de calcular.</p>
+<h4>Biblioteca de balas</h4>
+<ol>
+<li>En <b>📚 Biblioteca de balas</b>, busca por marca o modelo, o elige primero el <b>Calibre</b>.</li>
+<li>Elige la <b>Bala</b>. REX rellena nombre, peso, diámetro, BC con su modelo y velocidad de fábrica si constan en la fuente.</li>
+<li>Revisa los valores: son datos del fabricante y un punto de partida editable, no la velocidad real de tu rifle.</li>
+<li>Si puedes, mide tu velocidad inicial con cronógrafo y escribe ese valor.</li>
+</ol>
+<h4>Proyectil</h4>
+<ul>
+<li><b>Munición:</b> nombre completo, para reconocerla después.</li>
+<li><b>Modelo de arrastre:</b> elige <b>G1</b> o <b>G7</b> según el BC que vayas a escribir. No mezcles un BC G7 con el modelo G1.</li>
+<li><b>BC:</b> coeficiente balístico. En Premium puedes añadir tramos: por debajo de cierta velocidad, otro BC.</li>
+<li><b>Velocidad inicial:</b> en metros por segundo, medida en tu rifle si es posible.</li>
+<li><b>Peso:</b> en grains.</li>
+<li><b>Sensibilidad a la temperatura y temperatura al cronografiar:</b> campos avanzados Premium para ajustar la velocidad según la temperatura.</li>
+</ul>
+<h4>Rifle y zero</h4>
+<ul>
+<li><b>Altura del visor sobre el ánima:</b> en milímetros, desde el centro del cañón al centro del visor.</li>
+<li><b>Distancia de zero:</b> distancia a la que tu rifle está puesto a cero.</li>
+<li><b>Valor del clic:</b> 0,1 mil, 0,05 mil, 1/4 MOA o 1/8 MOA, según tu visor.</li>
+<li><b>Plano focal, retícula y aumentos mínimo/máximo:</b> sirven para la pestaña Visor.</li>
+<li>Los largos de cañón son campos avanzados Premium.</li>
+</ul>
+<h4>Atmósfera, viento y efectos</h4>
+<ul>
+<li>Temperatura, presión de estación, altitud si no hay presión, humedad y condiciones al zerar.</li>
+<li>Viento principal y, en Premium, vientos 2 y 3 desde distancias concretas.</li>
+<li>Ángulo de inclinación, latitud y azimut para Coriolis en Premium.</li>
+<li>Calibre en mm, longitud de bala, paso y sentido de estría. En gratuito puedes editarlos, pero la corrección por giro <b>spin drift</b> solo se aplica con Premium.</li>
+</ul>
+<h4>Calibrar con tu fuego real 🔴</h4>
+<ol>
+<li>Dispara sin viento, o con viento conocido, a una distancia larga y segura.</li>
+<li>En <b>Calibrar con tu fuego real</b>, escribe la distancia y la elevación real en mil que necesitaste.</li>
+<li>Pulsa <b>Ajustar velocidad inicial</b>.</li>
+<li>Vuelve a comprobar en diana. No uses un solo disparo malo para cambiar todo el perfil.</li>
+</ol>
+<h4>Duplicar o eliminar</h4>
+<p>Abajo en <b>Datos</b> están <b>Duplicar (otra munición)</b> y <b>Eliminar arma</b>. Eliminar pide pulsar otra vez para confirmar. Antes de eliminar, exporta tus perfiles si tienes Premium.</p>
+</section>
+
+<section class="cd manual-sec" id="manual-tarjeta">
+<h3>5. Tarjeta: viento y cálculo rápido</h3>
+<p><b>Tarjeta</b> es la pantalla rápida para el campo.</p>
+<ol>
+<li>Toca <b>Editar</b> en la tarjeta de munición si necesitas cambiar bala, BC, velocidad, zero, altura del visor o clic.</li>
+<li>Gira el <b>reloj de viento</b> con el dedo o escribe <b>Viento (m/s)</b> y <b>Dirección (horas)</b>. Las 3 h significan viento desde tu derecha; las 9 h, desde tu izquierda; las 12 h, de frente; las 6 h, de espaldas.</li>
+<li>Ajusta temperatura, presión y humedad. Latitud y azimut son para Coriolis Premium.</li>
+<li>Elige <b>Tabla cada</b>, <b>Desde</b> y <b>Hasta</b>, o pulsa <b>Alcances</b> arriba a la derecha.</li>
+<li>Alterna <b>Mil / MOA</b> según tu retícula y <b>Julios (J) / ft·lb</b> según prefieras la energía.</li>
+</ol>
+<p><b>Tiempo actual (GPS)</b> intenta rellenar las condiciones con tu ubicación cuando esa función está disponible en tu licencia. Si no hay permiso, cobertura o licencia para ello, escribe los datos a mano.</p>
+<h4>Leer los signos</h4>
+<ul>
+<li><b>▲ subir</b> y <b>▼ bajar</b>: corrección de elevación.</li>
+<li><b>D = derecha</b> e <b>I = izquierda</b>: hacia dónde corregir.</li>
+<li>La zona <b>ámbar</b> es transónica: la bala se acerca a la velocidad del sonido y el cálculo es menos fiable.</li>
+</ul>
+</section>
+
+<section class="cd manual-sec" id="manual-tabla">
+<h3>6. Tabla completa</h3>
+<p>La pestaña <b>Tabla</b> muestra todos los valores por distancia: tiempo de vuelo, velocidad, energía, Mach, caída y derivas en centímetros, mil, MOA y clics, según la versión y los datos disponibles.</p>
+<ul>
+<li><b>Deriva bala</b> es hacia dónde se desvía el impacto.</li>
+<li><b>Corr. horiz.</b> es lo que tú debes corregir, en sentido contrario.</li>
+<li>Con estría a derechas, el giro tiende a desviar la bala a la derecha en Premium, así que la corrección puede salir hacia la izquierda.</li>
+<li>Si la tabla termina antes de lo pedido, revisa <b>Alcances</b> y si estás en gratuito, en prueba o con Premium. Gratis llega a 600 m exactos y Premium a 3.500 m exactos.</li>
+</ul>
+<p>Para una tarjeta de papel, usa <b>Tarjeta imprimible</b> en Mis armas con Premium, después de abrir el arma y generar su tabla.</p>
+</section>
+
+<section class="cd manual-sec" id="manual-dianas">
+<h3>7. Dianas</h3>
+<ol>
+<li>Abre <b>Dianas</b>.</li>
+<li>Las dianas <b class="manual-free">verdes</b> son gratis y se activan al tocarlas. Las <b class="manual-prem">rojas</b> son Premium: tocarlas solo abre el aviso.</li>
+<li>La diana elegida se ve después en <b>Visor</b>, a la distancia que selecciones allí.</li>
+<li><b>Sin diana</b> deja la lente oscura clásica.</li>
+</ol>
+<h4>Subir una diana propia 🔴</h4>
+<ol>
+<li>Escribe el nombre.</li>
+<li>Escribe su <b>ancho real</b> y <b>alto real</b> en centímetros. Esto es clave: si el tamaño está mal, en el visor se verá más grande o más pequeña de lo real.</li>
+<li>Elige la imagen JPG, PNG o WebP y pulsa <b>Añadir diana</b>.</li>
+</ol>
+<p>Con <b>Borrar diana</b> puedes quitar dianas tocándolas. Si ocultaste dianas iniciales, puede aparecer <b>Restaurar iniciales</b>.</p>
+</section>
+
+<section class="cd manual-sec" id="manual-visor">
+<h3>8. Visor y retículas</h3>
+<ol>
+<li>En <b>Visor</b>, elige <b>Diana en visor</b>, <b>Plano focal</b>, <b>Tipo de visor / retícula</b> y aumentos mínimo y máximo.</li>
+<li>Elige la <b>Distancia objetivo</b>.</li>
+<li>Sube o baja aumentos con <b>+ / −</b> o con el deslizador inferior.</li>
+<li><b>Arrastra o toca dentro de la lente</b> para mover y centrar la diana. El interruptor <b>Diana libre / Fijar diana</b> fija o libera el objetivo.</li>
+<li>Usa <b>Centrar diana en el visor</b> si se te pierde, y <b>Restablecer cálculo balístico</b> para volver a la corrección calculada.</li>
+</ol>
+<h4>FFP y SFP</h4>
+<ul>
+<li><b>FFP, primer plano focal:</b> la retícula crece y encoge con los aumentos; sus medidas valen igual a cualquier aumento.</li>
+<li><b>SFP, segundo plano focal:</b> la retícula se ve siempre igual; sus medidas solo son exactas al aumento de calibración de tu visor.</li>
+</ul>
+<h4>Clics de elevación y deriva</h4>
+<p>Los mandos <b>Elev.</b> y <b>Deriva</b> gradúan el punto de impacto con clics. En gratuito están incluidos con .22 LR, .222 Remington y .243 Winchester; con otros calibres son Premium. Debajo del visor, REX te dice en verde o rojo si los clics están incluidos para tu calibre.</p>
+<h4>Catálogo de retículas</h4>
+<p>Abajo tienes las <b>41 retículas</b>. Verde es gratis y rojo es Premium. Tocar una gratuita la prueba al instante en el visor superior. Tocar una Premium no cambia tu retícula: solo muestra el aviso con botón para volver.</p>
+</section>
+
+<section class="cd manual-sec" id="manual-agrupacion">
+<h3>9. Agrupación por foto</h3>
+<p>Esta pestaña mide tu grupo sobre una foto de la diana. La foto se trabaja en tu móvil.</p>
+<h4>Paso 1: foto y datos</h4>
+<ol>
+<li>Pulsa <b>📷 Hacer foto</b> o <b>🖼️ Elegir de la galería</b>.</li>
+<li>Escribe la <b>distancia de tiro</b> en metros.</li>
+<li>Escribe el <b>tamaño de la referencia</b> en centímetros: una medida conocida que puedas marcar en la foto, por ejemplo la distancia entre dos anillos o dos líneas de cuadrícula.</li>
+<li>El <b>diámetro de bala</b> en mm es opcional.</li>
+</ol>
+<h4>Paso 2: marcar tocando la foto</h4>
+<ol>
+<li><b>🎯 Centro / punto de mira:</b> toca el centro al que apuntabas.</li>
+<li><b>📏 Calibrar escala:</b> toca los dos extremos de la referencia conocida.</li>
+<li><b>🔴 Impactos:</b> toca el centro de cada impacto.</li>
+<li>Si te equivocas, usa <b>↩ Deshacer último</b> o <b>Borrar marcas</b>.</li>
+</ol>
+<p>Haz la foto de frente, con buena luz y sin inclinar el móvil. Una foto torcida deforma las medidas.</p>
+<h4>Paso 3: resultado</h4>
+<ul>
+<li><b>Extreme spread:</b> distancia entre los dos impactos más separados.</li>
+<li><b>POI:</b> punto medio de impacto y cuánto se desplaza del centro, en cm, MOA y mil.</li>
+<li><b>Mean radius 🔴:</b> distancia media de los impactos al centro del grupo.</li>
+<li><b>Corrección sugerida:</b> cuánto mover el visor para llevar el POI al punto de mira; en clics es Premium, salvo los calibres gratuitos indicados.</li>
+</ul>
+<p>Gratis marcas hasta 5 impactos. Con <b>📒 Guardar en DOPE</b> se crea un registro con distancia, impactos, extreme spread, POI/corrección, condiciones y una foto miniatura anotada. Después puedes pulsar <b>👁 Ver registro en DOPE</b>. Guardar dos veces la misma agrupación no la duplica.</p>
+<h4>Conversor MOA ↔ mil</h4>
+<p>Abajo del todo: escribe en MOA o en miliradianes y REX convierte al instante. Recuerda: <b>1 mil = 3,438 MOA</b> y <b>1 MOA = 0,291 mil</b>.</p>
+</section>
+
+<section class="cd manual-sec" id="manual-dope">
+<h3>10. Cuaderno DOPE</h3>
+<p>DOPE es tu cuaderno de datos reales por arma: lo que necesitaste de verdad en el campo, no solo lo que calculó la app.</p>
+<h4>Crear un registro</h4>
+<ol>
+<li>Abre <b>DOPE</b> dentro del arma correcta.</li>
+<li>Escribe fecha y distancia.</li>
+<li>Elige si la corrección real va en <b>miliradianes, MOA o clics</b>.</li>
+<li>Escribe elevación real y deriva real. En elevación, positivo es subir y negativo bajar. En deriva, positivo es derecha y negativo izquierda.</li>
+<li>Añade viento, dirección, temperatura, presión, humedad, munición, impactos, extreme spread, mean radius y notas.</li>
+<li>Si las condiciones coinciden con la Tarjeta, pulsa <b>🌦 Usar condiciones actuales de la Tarjeta</b>.</li>
+<li>Pulsa <b>💾 Guardar registro DOPE</b>.</li>
+</ol>
+<h4>Consultar, editar y exportar</h4>
+<ul>
+<li>Ordena por <b>distancia</b> o por <b>fecha</b> con los botones grandes.</li>
+<li>Cada tarjeta se puede editar o borrar. Borrar un registro no borra los demás.</li>
+<li>Si el registro vino de una foto, toca la miniatura para verla grande y <b>✕ Cerrar foto</b> para volver.</li>
+<li>Gratis guarda hasta 20 registros por arma. Premium es ilimitado, compara con la predicción REX y exporta <b>CSV</b> o <b>JSON</b>.</li>
+<li>Los registros viven dentro del perfil del arma y entran en exportar/importar perfiles en Premium.</li>
+</ul>
+</section>
+
+<section class="cd manual-sec" id="manual-copias">
+<h3>11. Copias, perfiles e impresión</h3>
+<h4>Exportar e importar perfiles 🔴</h4>
+<ol>
+<li>En <b>Mis armas</b>, baja hasta <b>Licencia</b>.</li>
+<li>Pulsa <b>Exportar perfiles</b> para descargar una copia con tus armas y sus DOPE.</li>
+<li>Guarda ese archivo en un sitio seguro, fuera del móvil si puedes.</li>
+<li>Para recuperar, pulsa <b>Importar perfiles</b> y elige el archivo. Revisa el aviso antes de confirmar, porque importar puede reemplazar datos.</li>
+</ol>
+<h4>Tarjeta de tiro imprimible 🔴</h4>
+<ol>
+<li>Abre el arma y genera la tabla con los alcances que quieres llevar en papel.</li>
+<li>Vuelve a <b>Mis armas → Licencia</b>.</li>
+<li>Pulsa <b>Tarjeta imprimible</b>. Si el navegador bloquea la ventana, permite ventanas emergentes para REX y repite.</li>
+</ol>
+<h4>Imprimir este manual</h4>
+<p>En la pestaña <b>Manual</b>, arriba, pulsa <b>🖨️ Imprimir manual / Guardar PDF</b>. El manual es gratuito: no necesitas Premium para imprimirlo.</p>
+<h4>Dónde se guardan tus datos</h4>
+<p>Armas, DOPE, dianas propias y fotos miniatura se guardan en este dispositivo y navegador. Si borras los datos del navegador, cambias de móvil o desinstalas sin copia, puedes perderlos. Exporta perfiles de vez en cuando. Tras la primera carga, REX puede abrirse sin conexión como app instalada; el tiempo por GPS y buscar fotos de rifles necesitan internet.</p>
+</section>
+
+<section class="cd manual-sec" id="manual-campo">
+<h3>12. Flujo recomendado en el campo</h3>
+<ol>
+<li><b>Antes de salir:</b> revisa en Datos munición, velocidad, BC, zero, altura del visor y clic.</li>
+<li><b>Al llegar:</b> en Tarjeta, pon viento y atmósfera reales. No dejes el viento de otro día.</li>
+<li><b>Confirma el zero</b> a tu distancia de zero antes de ir lejos.</li>
+<li><b>Calcula</b> en Tarjeta o Tabla y, si quieres, mira la corrección en Visor con tu diana y retícula.</li>
+<li><b>Dispara un grupo</b> y anota lo que hiciste de verdad.</li>
+<li><b>Mide la foto</b> en Agrupación y guarda en DOPE.</li>
+<li><b>Compara</b> predicción y realidad. Si siempre te falta o te sobra elevación a larga distancia, calibra la velocidad inicial con fuego real en Premium.</li>
+<li><b>Al volver:</b> exporta perfiles si cambiaste datos importantes.</li>
+</ol>
+<div class="manual-warn">Si el primer impacto cae muy lejos de lo previsto, para y revisa: distancia real, zero, unidades mil/MOA, valor del clic, viento y que estás en el perfil de arma y munición correcto.</div>
+</section>
+
+<section class="cd manual-sec" id="manual-problemas">
+<h3>13. Problemas frecuentes</h3>
+<h4>«Faltan datos» o no calcula</h4>
+<p>Completa en Datos velocidad inicial, BC, peso, altura del visor y distancia de zero. Elige también modelo G1 o G7 acorde al BC.</p>
+<h4>La tabla solo llega a 600 m</h4>
+<p>Estás en gratuito o terminó la prueba de 15 días. Premium llega a 3.500 m. Revisa el estado en <b>Mis armas → Licencia</b>.</p>
+<h4>Durante la prueba llega a 1.400 m o más</h4>
+<p>Es normal: la prueba desbloquea Premium completo durante 15 días.</p>
+<h4>Toqué algo rojo y salió un aviso</h4>
+<p>Rojo es Premium. Pulsa <b>‹ Volver</b>: no se cambia tu selección gratuita. Solo pulsa ir a Licencia si quieres activar una clave.</p>
+<h4>Los clics del visor salen en rojo</h4>
+<p>Con tu calibre, graduar por clics es Premium. En gratuito está incluido con .22 LR, .222 Remington y .243 Winchester. Comprueba que el calibre del perfil sea el correcto.</p>
+<h4>La agrupación sale rara</h4>
+<p>Revisa distancia, tamaño de referencia y los dos puntos de calibración. Marca el centro de cada impacto, no el borde. Repite la foto de frente si la diana salió inclinada.</p>
+<h4>No puedo guardar en DOPE</h4>
+<p>En gratuito el límite es 20 registros por arma y 5 impactos por foto. Si el aviso habla de espacio, borra registros o fotos que no necesites y exporta antes si tienes Premium.</p>
+<h4>No veo la última versión</h4>
+<p>Cierra REX del todo y vuelve a abrirla con conexión. La app guarda una copia para funcionar sin internet y a veces tarda una apertura en actualizarse.</p>
+<h4>La clave no activa</h4>
+<p>Pégala completa, sin espacios al principio ni al final, en <b>Mis armas → Licencia</b> y pulsa <b>Activar</b>. Si sigue fallando, guarda una captura del mensaje exacto para pedir ayuda.</p>
+</section>
+
+<section class="cd manual-sec" id="manual-glosario">
+<h3>14. Glosario sencillo</h3>
+<dl class="manual-glossary">
+<dt>Mil / milirradian</dt><dd>Unidad angular. A 100 m, 1 mil son 10 cm; a 1.000 m, 1 m.</dd>
+<dt>MOA</dt><dd>Minuto de ángulo. 1 MOA = 0,291 mil. A 100 m son unos 2,91 cm.</dd>
+<dt>BC</dt><dd>Coeficiente balístico: cuánto conserva la bala su velocidad. Debe ir con su modelo G1 o G7.</dd>
+<dt>Zero</dt><dd>Distancia a la que el punto de mira y el impacto coinciden con tu ajuste actual.</dd>
+<dt>POI</dt><dd>Punto medio de impacto del grupo.</dd>
+<dt>Extreme spread</dt><dd>Distancia entre los dos impactos más alejados del grupo.</dd>
+<dt>Mean radius</dt><dd>Distancia media de cada impacto al centro del grupo.</dd>
+<dt>DOPE</dt><dd>Datos reales confirmados en el campo para tu arma y munición.</dd>
+<dt>Mach</dt><dd>Velocidad de la bala dividida por la velocidad del sonido en esas condiciones.</dd>
+<dt>Zona transónica</dt><dd>Zona cercana a Mach 1 donde la bala puede perder estabilidad y el cálculo es menos fiable.</dd>
+<dt>Spin drift</dt><dd>Deriva lateral por el giro que la estría da a la bala. En REX es Premium.</dd>
+<dt>Coriolis</dt><dd>Efecto de la rotación de la Tierra sobre el vuelo. En REX es Premium y usa latitud y azimut.</dd>
+<dt>FFP / SFP</dt><dd>Primer o segundo plano focal de la retícula.</dd>
+</dl>
+<p><b>REX — Balística de precisión.</b> Calcula, comprueba en diana y guarda tu DOPE.</p>
+</section>
+</article>
+<button type="button" class="bt o manual-top-btn" data-manual-go="manual-index">↑ Volver al índice del manual</button>
+</div>
+<nav id="nv"><button data-t="card" class="on">Tarjeta</button><button data-t="data">Datos</button><button data-t="tab">Tabla</button><button data-t="targets">Dianas</button><button data-t="scope">Visor</button><button data-t="group">Agrupación</button><button data-t="dope">DOPE</button><button data-t="manual">📖 Manual</button></nav>
 </section>
 
 <div id="rm" class="md-ov" role="dialog" aria-modal="true" aria-labelledby="rm-t">
@@ -778,7 +1160,7 @@ function navWrite(replace){const st={rex:1,...NAV,scroll:window.scrollY||0};try{
 function navPush(patch,replace){if(NAV_APPLY)return;try{history.replaceState({rex:1,...NAV,scroll:window.scrollY||0},"",navHash())}catch(e){}NAV={...NAV,...patch,idx:replace?NAV.idx:NAV.idx+1};navWrite(!!replace)}
 function applyNav(st){if(!st)return;NAV_APPLY=true;NAV={screen:st.screen||"sp",tab:st.tab||NAV.tab||"card",modal:st.modal||null,idx:st.idx||0};document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===NAV.screen));if(NAV.screen==="ap"&&typeof tab==="function")tab(NAV.tab,{fromPop:true});["rm","pm"].forEach(id=>{const el=$(id);if(el)el.classList.toggle("on",NAV.modal===id)});if(NAV.screen==="hm"&&typeof home==="function")home();NAV_APPLY=false;window.scrollTo(0,st.scroll||0)}
 addEventListener("popstate",e=>{if(e.state&&e.state.rex)applyNav(e.state)});
-addEventListener("hashchange",()=>{if(!NAV_HASH)return;const m=location.hash.match(/^#rex-(sp|hm|ap)(?:-(card|data|tab|targets|scope|group|dope))?(?:-(rm|pm))?$/);if(m)applyNav({screen:m[1],tab:m[2]||NAV.tab,modal:m[3]||null,idx:Math.max(0,NAV.idx-1),scroll:0})});
+addEventListener("hashchange",()=>{if(!NAV_HASH)return;const m=location.hash.match(/^#rex-(sp|hm|ap)(?:-(card|data|tab|targets|scope|group|dope|manual))?(?:-(rm|pm))?$/);if(m)applyNav({screen:m[1],tab:m[2]||NAV.tab,modal:m[3]||null,idx:Math.max(0,NAV.idx-1),scroll:0})});
 try{history.replaceState({rex:1,...NAV,scroll:0},"",navHash())}catch(e){NAV_HASH=true}
 function go(id,opts={}){const changed=NAV.screen!==id;document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));if(changed&&!opts.fromPop)navPush({screen:id,modal:null},opts.replace);else NAV.screen=id}
 function openModal(id){const el=$(id);if(!el||el.classList.contains("on"))return;el.classList.add("on");navPush({modal:id})}
@@ -871,7 +1253,7 @@ const dlb=$("dl");if(dlb){delete dlb.dataset.c;dlb.textContent="Eliminar arma";b
 const rb=$("rq-box");if(rb)rb.style.display="none";
 $("pn").value=P.name;$("tn").textContent=P.name;renderRifleImg();setRifleStatus(P.imgMsg||"");sync(null);tab("card");go("ap");say("");render();dopeResetForm(false);renderDope();window.scrollTo(0,0);if(!skipModal){openRangeModal();if((!P.img||P.imgVer!==6)&&!P.imgManual&&P.imgSkip!==P.name&&(P.imgQuery!==P.name||P.imgVer!==6))updateRiflePhotoFor(P,P.name,true)}}
 function b_reset(dlb){dlb.textContent="Eliminar arma";dlb.style.background="";dlb.style.color=""}
-function tab(t,opts={}){const changed=NAV.tab!==t;["card","data","tab","targets","scope","group","dope"].forEach(x=>$("v-"+x).classList.toggle("on",x===t));document.querySelectorAll("#nv button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));if(t==="targets")renderTargets();if(t==="dope")renderDope();if(!opts.fromPop&&$("ap").classList.contains("on")&&changed)navPush({tab:t,modal:null});else NAV.tab=t;if(!opts.fromPop)window.scrollTo(0,0)}
+function tab(t,opts={}){const changed=NAV.tab!==t;["card","data","tab","targets","scope","group","dope","manual"].forEach(x=>$("v-"+x).classList.toggle("on",x===t));document.querySelectorAll("#nv button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));if(t==="targets")renderTargets();if(t==="dope")renderDope();if(!opts.fromPop&&$("ap").classList.contains("on")&&changed)navPush({tab:t,modal:null});else NAV.tab=t;if(!opts.fromPop)window.scrollTo(0,0)}
 function summary(){
 let ck=S.ck;for(const [,fs] of F)for(const f of fs)if(f[0]==="ck"){const o=f[3].find(o=>String(o[1])===S.ck);if(o)ck=o[0]}
 const q=(x,u)=>x!==""&&x!=null?esc(x)+u:"—";
@@ -2201,6 +2583,21 @@ if($("grp-clear"))$("grp-clear").onclick=()=>{GRP.aim=null;GRP.cal=[];GRP.hits=[
 if($("conv-moa"))$("conv-moa").oninput=e=>{const x=parseFloat(e.target.value);$("conv-mil").value=isNaN(x)?"":(x/3.43774677).toFixed(3)};
 if($("conv-mil"))$("conv-mil").oninput=e=>{const x=parseFloat(e.target.value);$("conv-moa").value=isNaN(x)?"":(x*3.43774677).toFixed(2)};
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+
+// Manual REX: índice, selector e impresión
+function manualGo(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
+document.querySelectorAll("[data-manual-go]").forEach(b=>b.onclick=()=>manualGo(b.dataset.manualGo));
+const manualSel=document.getElementById("manual-select");
+if(manualSel)manualSel.onchange=()=>{if(manualSel.value)manualGo(manualSel.value)};
+const manualPrintBtn=document.getElementById("manual-print");
+if(manualPrintBtn)manualPrintBtn.onclick=()=>{
+ const content=document.getElementById("manual-content");
+ if(!content)return;
+ const w=window.open("","_blank");
+ if(!w){alert("El navegador bloqueó la ventana de impresión. Permite ventanas emergentes para REX y pulsa otra vez «Imprimir manual / Guardar PDF».");return}
+ w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Manual de REX — Balística de precisión</title><style>body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1a1208;margin:24px;line-height:1.55}h1{font-size:30px}h3{font-size:24px;margin:28px 0 8px}h4{font-size:19px;margin:20px 0 6px}p,li,dd{font-size:16px}.cd{border:1px solid #bbb;border-radius:10px;padding:16px;margin:16px 0;break-inside:avoid}.manual-warn{background:#fff1f2;border:2px solid #b91c1c;border-radius:10px;padding:12px}.manual-free{color:#15803d}.manual-prem{color:#b91c1c}.manual-table-wrap{overflow-x:auto}.manual-table{border-collapse:collapse;width:100%}.manual-table th,.manual-table td{border:1px solid #999;padding:8px;text-align:left;vertical-align:top}.manual-table th{background:#eee}.manual-glossary dt{font-weight:900;margin-top:12px}@media print{body{margin:12mm}.cd{break-inside:avoid}}</style></head><body><h1>📖 Manual de REX</h1><p><b>Calculadora Balística REX — Balística de precisión.</b></p>${content.innerHTML}<script>addEventListener("load",()=>print())<\/script></body></html>`);
+ w.document.close();
+};
 </script>
 </body>
 </html>
